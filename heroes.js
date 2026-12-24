@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAVERICK BATTLEFIGHT v1.0 — DATABASE & STATUS DEFINITIONS
+   MAVERICK BATTLEFIGHT v2.0 — DATABASE & STATUS DEFINITIONS
    Created & Designed by Ramdana Damarjati
    ========================================================================== */
 
@@ -44,13 +44,11 @@ const STATUS_DEFS = {
 };
 
 const ARENA_LOCATIONS = [
-  { id: 'sky_peak',    name: '🏔️ Puncak Awan Kuno',     bg: 'radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0c1629 65%, #070b14 100%)' },
-  { id: 'crystal_f',   name: '💎 Hutan Kristal Abadi',  bg: 'radial-gradient(circle at 50% 30%, #134e4a 0%, #092426 65%, #050f12 100%)' },
-  { id: 'stone_ruins', name: '🏛️ Reruntuhan Pilar Batu', bg: 'radial-gradient(circle at 50% 25%, #44403c 0%, #1c1917 65%, #0c0a09 100%)' },
-  { id: 'lava_valley', name: '🌋 Lembah Lava Purba',    bg: 'radial-gradient(circle at 50% 30%, #7f1d1d 0%, #2b0c0c 65%, #0f0505 100%)' },
-  { id: 'astral_gard', name: '🌌 Taman Bintang Astral', bg: 'radial-gradient(circle at 50% 25%, #3b0764 0%, #17082b 65%, #090412 100%)' },
-  { id: 'golden_sand', name: '🏜️ Lautan Pasir Emas',    bg: 'radial-gradient(circle at 50% 30%, #78350f 0%, #291407 65%, #0f0703 100%)' }
+  { id: 'crystal_f',   name: '💎 Hutan Kristal Abadi',  bg: "linear-gradient(rgba(5,15,18,0.35), rgba(5,15,18,0.55)), url('assets/arenas/crystal_f.jpeg') center/cover no-repeat" },
+  { id: 'stone_ruins', name: '🏛️ Reruntuhan Pilar Batu', bg: "linear-gradient(rgba(12,10,9,0.35), rgba(12,10,9,0.55)), url('assets/arenas/stone_ruins.jpeg') center/cover no-repeat" }
 ];
+
+
 
 const CHALLENGE_MODIFIERS = [
   { id: 'hp_boost',      name: 'Titan Endurance',    desc: 'Seluruh karakter musuh mendapatkan +40% Max HP tambahan di awal pertarungan.' },
@@ -407,14 +405,14 @@ const HERO_DATABASE = [
   },
   {
     id: 'loki', name: 'Loki', origin: 'Mitologi Nordik', role: 'Controller', sprite: '🃏',
-    design: 'Dewa tipu daya yang mengorbankan darahnya untuk adu domba dan bangkit sebagai Impostor.',
-    hp: 8900, dmg: 1460, armor: 220, speed: 128, focus: 1620, res: 1120,
+    design: 'Dewa tipu daya yang mengadu domba lawan dan mengacaukan formasi musuh.',
+    hp: 8600, dmg: 1380, armor: 215, speed: 124, focus: 1560, res: 1100,
     specStart: 2, specCost: 3, ultStart: 1, ultCost: 5,
     skills: {
-      basic: { name: 'Tusukan Licik', icon: '🗡️', desc: 'Serang target utama 200% Damage + perintahkan 1 sekutu acak Assist (bukan saat Counter), lalu Loki kehilangan 5% Max HP (Lethal).' },
-      special: { name: 'Ilusi Pengkhianat', icon: '🎭', desc: 'Hapus debuff diri, dapat Stealth (2), serang 150% Piercing, paksa 2 musuh terdekat serang target (+50% Damage), terapkan Heal Block (2) & 2 Bleed, lalu -10% Max HP.' },
-      ultimate: { name: 'Sandiwara Ragnarök', icon: '🔥', desc: 'Dapat Offense Up (2) & Speed Up (2), serang target 200% Damage, perintah 1 sekutu & 1 musuh Damage tertinggi serang target (+50% Damage), lalu -15% Max HP.' },
-      passive: { name: 'Bayangan Impostor', icon: '👤', desc: 'Muncul: 2 Evade & Stealth (1). Tiap giliran: -5% Max HP. HP <40% pertama kali: hapus debuff, +2 energi Special, +50% Speed Bar, -5% Max HP. Gugur: bangkit di sisi musuh (slot ke-6) selama 3 giliran dengan 3 Deathproof, Offense/Defense Up (3), Speed 130.' }
+      basic: { name: 'Tusukan Licik', icon: '🗡️', desc: 'Serang target utama 180% Damage + perintahkan 1 sekutu acak Assist (bukan saat Counter).' },
+      special: { name: 'Ilusi Pengkhianat', icon: '🎭', desc: 'Hapus debuff diri, dapat Stealth (1), serang 135% Piercing, paksa 2 musuh terdekat serang target (+35% Damage), terapkan Heal Block (1) & 1 Bleed.' },
+      ultimate: { name: 'Sandiwara Ragnarök', icon: '🔥', desc: 'Dapat Offense Up (1) & Speed Up (1), serang target 180% Damage, perintah 1 sekutu & 1 musuh Damage tertinggi serang target (+35% Damage).' },
+      passive: { name: 'Tipu Daya Asgard', icon: '👤', desc: 'Muncul: 1 Evade & Stealth (1). HP <40% pertama kali: hapus debuff, +1 energi Special, +35% Speed Bar.' }
     }
   },
 

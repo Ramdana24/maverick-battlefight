@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maverick Battlefight v1.0 — By Ramdana Damarjati</title>
+  <title>Maverick Battlefight v2.0 — By Ramdana Damarjati</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,7 +20,7 @@
   <section id="screen-main" class="screen active">
     <div class="main-bg-glow"></div>
     <div class="main-container">
-      <div class="version-badge">VERSION 1.0 • 5V5 TACTICAL TURN-BASED</div>
+      <div class="version-badge">VERSION 2.0 • 5V5 TACTICAL TURN-BASED</div>
       <h1 class="game-title">MAVERICK<br><span>BATTLEFIGHT</span></h1>
       <p class="creator-credit">Created & Designed by <strong>Ramdana Damarjati</strong></p>
 
@@ -153,8 +153,13 @@
           </div>
         </div>
 
+      </div>
+
+      <div class="draft-showcase-panel">
+        <h3>DETAIL & PREVIEW HERO</h3>
+        <div id="hero-fullart-popover" class="hero-fullart-popover hidden" aria-hidden="true"></div>
         <div id="hero-standing-showcase" class="standing-showcase">
-          <p class="placeholder-text">Klik kartu karakter di sebelah kanan untuk melihat animasi berdiri dan detail kemampuannya.</p>
+          <p class="placeholder-text">Klik kartu karakter di sebelah kanan untuk melihat preview berdiri, statistik, dan detail kemampuannya.</p>
         </div>
       </div>
 
@@ -170,6 +175,7 @@
       <div class="battle-left-controls">
         <button class="btn-danger-small" onclick="Battle.confirmExitToDraft()">⬅ Keluar ke Pilihan Hero</button>
         <span id="arena-location-badge" class="location-badge">🏔️ Puncak Awan Kuno</span>
+        <button class="btn-small" onclick="Battle.restartMatch()">🔄 Restart</button>
       </div>
 
       <div class="battle-center-info">
@@ -180,6 +186,7 @@
       <div class="battle-right-controls">
         <div class="speed-selector">
           <span>Speed:</span>
+          <button class="speed-btn" onclick="Battle.setSpeed(0.5, this)">0.5x</button>
           <button class="speed-btn active" data-speed="1" onclick="Battle.setSpeed(1, this)">1x</button>
           <button class="speed-btn" data-speed="1.5" onclick="Battle.setSpeed(1.5, this)">1.5x</button>
           <button class="speed-btn" data-speed="2" onclick="Battle.setSpeed(2, this)">2x</button>
@@ -215,6 +222,9 @@
         <div class="team-side enemy-side">
           <div class="side-label">TIM MUSUH</div>
           <div class="staggered-board enemy-board">
+            <div class="board-col impostor-col">
+              <div class="unit-anchor" id="enemy-slot-5"></div>
+            </div>
             <div class="board-col front-col">
               <div class="unit-anchor" id="enemy-slot-0"></div>
               <div class="unit-anchor" id="enemy-slot-1"></div>
@@ -223,9 +233,6 @@
             <div class="board-col back-col">
               <div class="unit-anchor" id="enemy-slot-3"></div>
               <div class="unit-anchor" id="enemy-slot-4"></div>
-            </div>
-            <div class="board-col impostor-col">
-              <div class="unit-anchor" id="enemy-slot-5"></div>
             </div>
           </div>
         </div>
@@ -238,8 +245,11 @@
     </div>
 
     <div class="battle-bottombar">
-      <div id="active-unit-banner" class="active-unit-banner">
-        <span>Menunggu Giliran...</span>
+      <div class="battle-left-bottom">
+        <div id="active-unit-banner" class="active-unit-banner">
+          <span>Menunggu Giliran...</span>
+        </div>
+        <div id="battle-effects-panel" class="battle-effects-panel"></div>
       </div>
 
       <div class="skill-panel-wrapper">
@@ -256,9 +266,16 @@
     </div>
   </section>
 
-  <script src="audio.js"></script>
+    <script src="audio.js"></script>
   <script src="heroes.js"></script>
   <script src="engine.js"></script>
+  <script src="skills-tanker.js"></script>
+  <script src="anim.js"></script>
+  <script src="patch_v15.js"></script>
+  <script src="fx.js"></script>
+  <script src="skillfx.js"></script>
+  <script src="guide.js"></script>
+  <script src="plus.js"></script>
 </body>
 </html>
 

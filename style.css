@@ -272,7 +272,1710 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .skill-btn { width: 58px; height: 58px; }
   .skill-tooltip { width: 270px; right: -40px; bottom: 68px; }
 }
+/* ==========================================================================
+   PATCH V1.1 — 2.5D ROSTER SPRITE SHEET RENDERER
+   ========================================================================== */
+.hero-sprite-25d {
+  display: inline-block;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.65);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: transform 0.2s ease;
+}
+
+/* Ukuran di Kartu Pilih Hero (Draft) */
+.hero-face .hero-sprite-25d {
+  width: 56px;
+  height: 68px;
+  border-radius: 50%;
+}
+
+/* Ukuran di Slot Formasi & Papan Pertarungan 5v5 */
+.slot-avatar .hero-sprite-25d {
+  width: 42px;
+  height: 50px;
+}
+.unit-sprite .hero-sprite-25d {
+  width: 58px;
+  height: 72px;
+  animation: heroStandingIdle 2.4s infinite ease-in-out;
+}
+
+/* Ukuran Besar di Layar Preview Berdiri (Standing Showcase) */
+.standing-figure .hero-sprite-25d {
+  width: 112px;
+  height: 140px;
+  border-radius: 14px;
+  border: 2px solid var(--accent-gold);
+}
+/* ==========================================================================
+   PATCH V1.2 — 2.5D OVERHEAD STATUS ICONS & 6-COLOR FLOATING COMBAT TEXT
+   ========================================================================== */
+.status-overhead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  min-height: 24px;
+  margin-bottom: 4px;
+}
+
+.st-icon-25d {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 20px;
+  background-image: url('assets/statuses.jpeg');
+  background-repeat: no-repeat;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.85);
+}
+
+/* Bentuk Heksagonal Berlian Berkilau untuk Status Spesial (Biru & Kuning) */
+.st-icon-25d.buff-special,
+.st-icon-25d.debuff-special {
+  width: 22px;
+  height: 24px;
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+@keyframes pulseSpecialDebuff {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.35); transform: scale(1.1); }
+}
+.st-icon-25d.debuff-special {
+  animation: pulseSpecialDebuff 1.5s infinite ease-in-out;
+}
+
+/* Angka Durasi (Kanan Atas) & Stack xN (Kanan Bawah) */
+.st-dur-num {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  background: rgba(11, 14, 23, 0.92);
+  color: #f8fafc;
+  font-size: 0.55rem;
+  font-weight: 900;
+  padding: 0 3px;
+  border-radius: 4px;
+  line-height: 1.1;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.st-stack-num {
+  position: absolute;
+  bottom: -3px;
+  right: -2px;
+  background: #f59e0b;
+  color: #0b0e17;
+  font-size: 0.54rem;
+  font-weight: 900;
+  padding: 0 3px;
+  border-radius: 4px;
+  line-height: 1.1;
+}
+
+/* 6-COLOR FLOATING COMBAT TEXT */
+@keyframes critBounce {
+  0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  30% { opacity: 1; transform: translateY(-16px) scale(1.35); }
+  100% { opacity: 0; transform: translateY(-48px) scale(1.1); }
+}
+.float-pop {
+  position: absolute;
+  font-weight: 900;
+  font-size: 0.95rem;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 3px 8px rgba(0,0,0,0.9);
+  animation: floatUp 1.15s forwards ease-out;
+  white-space: nowrap;
+  z-index: 60;
+}
+.float-pop.pierce {
+  color: #67e8f9 !important;
+  text-shadow: 0 0 10px #06b6d4, -1px -1px 0 #000, 1px 1px 0 #000;
+}
+.float-pop.crit {
+  color: #fbbf24 !important;
+  font-size: 1.25rem;
+  animation: critBounce 1.25s forwards ease-out;
+  text-shadow: 0 0 12px #f59e0b, -1px -1px 0 #000, 1px 1px 0 #000;
+}
+/* ==========================================================================
+   WUJUD IMPOSTOR LOKI — EFEK BAYANGAN HIJAU ZAMRUD MENYALA
+   ========================================================================== */
+@keyframes impostorGreenPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(34, 197, 94, 0.65); }
+  50% { box-shadow: 0 0 24px rgba(74, 222, 128, 0.95); }
+}
+
+.unit-card.impostor {
+  border-color: #22c55e !important;
+  background: rgba(6, 28, 18, 0.95) !important;
+  animation: impostorGreenPulse 1.6s infinite ease-in-out;
+}
+
+.unit-card.impostor .hero-sprite-25d {
+  filter: sepia(1) hue-rotate(75deg) saturate(3.4) brightness(1.08) drop-shadow(0 0 8px #22c55e);
+}
+
+.unit-card.impostor .unit-name {
+  color: #4ade80;
+}
+/* ==========================================================================
+   PATCH V1.3 — 2.5D SKILL ICONS & ATTACK VFX ANIMATIONS
+   ========================================================================== */
+.skill-icon-25d {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-repeat: no-repeat;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.85);
+}
+
+@keyframes vfxImpactBurst {
+  0%   { opacity: 0; transform: scale(0.45) rotate(-6deg); filter: brightness(1.6); }
+  25%  { opacity: 1; transform: scale(1.15) rotate(0deg); filter: brightness(1.3); }
+  75%  { opacity: 0.95; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.25); filter: brightness(0.8); }
+}
+
+.battle-vfx-overlay {
+  position: absolute;
+  width: 145px;
+  height: 92px;
+  border-radius: 14px;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 45;
+  animation: vfxImpactBurst 0.85s forwards cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
+}
+
+/* ==========================================================================
+   PATCH V1.4 — TARGET LOCK & INSPEKSI SKILL IN-GAME
+   ========================================================================== */
+.unit-card.locked-target {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.85), inset 0 0 10px rgba(249, 115, 22, 0.35);
+  transform: scale(1.06);
+}
+.unit-card.locked-target::after {
+  content: '🎯 TARGET';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ea580c;
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.inspect-btn-mini {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--accent-cyan);
+  color: #67e8f9;
+  font-size: 0.58rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+  padding: 0;
+}
+.inspect-btn-mini:hover {
+  background: var(--accent-cyan);
+  color: #0b0e17;
+}
+
+/* ==========================================================================
+   PATCH V1.5 — KARTU STATIS RAMPING (ANTI-TERPOTONG ATAS/BAWAH)
+   ========================================================================== */
+.board-col { gap: 8px; }
+.board-col.back-col { gap: 22px; }
+.unit-anchor { width: 106px; min-height: 94px; }
+.unit-card { width: 104px; padding: 4px 5px; }
+.status-overhead { min-height: 18px; margin-bottom: 2px; gap: 2px; }
+
+.unit-sprite { animation: none !important; line-height: 1; }
+.unit-sprite .hero-sprite-25d {
+  width: 48px;
+  height: 52px;
+  animation: none !important;
+}
+.hp-num { margin-top: 1px; font-size: 0.58rem; }
+.battle-stage { padding: 10px 22px; }
 
 
 
+
+/* ==========================================================================
+   PATCH: BARRIER KUNING, PILIH HERO DIAM & PANEL EFEK KIRI BAWAH
+   ========================================================================== */
+.barrier-fill {
+  position: relative !important;
+  height: 5px;
+  width: 0%;
+  background: linear-gradient(90deg, #fde047, #eab308) !important;
+  border-radius: 3px;
+  margin-bottom: 2px;
+}
+.unit-card.enemy .hp-fill,
+.unit-card.player .hp-fill {
+  background: linear-gradient(90deg, #dc2626, #ef4444) !important;
+}
+
+/* Pilih hero diam (tanpa naik-turun) */
+#screen-draft .hero-pick-card,
+#screen-draft .hero-pick-card:hover,
+#screen-draft .standing-figure,
+#screen-draft .standing-figure .hero-sprite-25d,
+#screen-draft .standing-aura {
+  animation: none !important;
+}
+#screen-draft .hero-pick-card:hover { transform: none !important; }
+#screen-draft .slot-card.swap-picked { outline: 2px solid #f59e0b; }
+
+/* Panel efek aktif di kiri bawah battle */
+.battle-left-bottom { display: flex; flex-direction: column; gap: 6px; max-width: 58%; }
+.battle-effects-panel { display: flex; flex-wrap: wrap; gap: 5px; min-height: 22px; align-items: center; }
+.fx-chip { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid transparent; }
+.fx-chip.buff { background: rgba(34, 197, 94, 0.18); border-color: #22c55e; color: #bbf7d0; }
+.fx-chip.debuff { background: rgba(239, 68, 68, 0.22); border-color: #ef4444; color: #fecaca; }
+.fx-chip.barrier { background: rgba(250, 204, 21, 0.18); border-color: #eab308; color: #fef08a; }
+
+/* ==========================================================================
+   PATCH UI V2 — 3-COLUMN DRAFT LAYOUT (ZERO OVERLAP)
+   ========================================================================== */
+#screen-draft .draft-layout {
+  display: grid !important;
+  grid-template-columns: 330px 310px 1fr !important;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden !important;
+}
+
+#screen-draft .draft-preview-panel {
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  min-height: 0;
+  padding: 14px;
+  gap: 12px;
+}
+
+#screen-draft .draft-showcase-panel {
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border-subtle);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#screen-draft .draft-showcase-panel h3 {
+  font-size: 0.92rem;
+  color: var(--accent-cyan);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#screen-draft .standing-showcase {
+  flex: 1;
+  min-height: auto !important;
+  justify-content: flex-start !important;
+  overflow-y: auto;
+  padding: 14px 12px !important;
+  gap: 6px;
+}
+
+#screen-draft .standing-figure-wrap {
+  width: 112px;
+  height: 140px;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+#screen-draft .standing-figure .hero-sprite-25d {
+  width: 108px !important;
+  height: 134px !important;
+  border-radius: 14px;
+  border: 2px solid var(--accent-gold);
+}
+
+#screen-draft .draft-roster-panel {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 14px 18px;
+}
+
+#screen-draft .staggered-formation-preview {
+  padding: 12px 10px;
+  gap: 10px;
+}
+
+#screen-draft .slot-card {
+  width: 88px;
+  height: 86px;
+  flex-shrink: 0;
+}
+
+#screen-draft .form-row {
+  gap: 8px;
+}
+
+@media (max-width: 1100px) {
+  #screen-draft .draft-layout {
+    grid-template-columns: 1fr !important;
+    overflow-y: auto !important;
+  }
+  #screen-draft .draft-preview-panel,
+  #screen-draft .draft-showcase-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+/* ==========================================================================
+   PATCH UI V3 — SKILL TEXT HIGHLIGHTS, LOUPE BUTTON & LEFT FULL-ART POPOVER
+   ========================================================================== */
+.desc-dmg {
+  font-weight: 800;
+  color: #fbbf24;
+}
+
+.desc-buff {
+  font-weight: 800;
+  color: #4ade80;
+}
+
+.desc-debuff {
+  font-weight: 800;
+  color: #f87171;
+}
+
+#screen-draft .draft-showcase-panel {
+  position: relative;
+  overflow: visible !important;
+  z-index: 30;
+}
+
+#screen-draft .standing-showcase {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#screen-draft .standing-figure-wrap {
+  position: relative;
+  width: 122px;
+  height: 148px;
+}
+
+.hero-loupe-btn {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 2px solid var(--accent-gold);
+  color: #fef08a;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+
+.hero-loupe-btn:hover {
+  background: var(--accent-gold);
+  color: #0b0e17;
+  transform: scale(1.06);
+}
+
+.hero-fullart-popover {
+  position: absolute;
+  top: 10px;
+  right: calc(100% + 12px);
+  width: 280px;
+  max-height: calc(100vh - 105px);
+  background: #101626;
+  border: 1px solid var(--accent-gold);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.85);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  letter-spacing: 0.4px;
+}
+
+.popover-close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid #ef4444;
+  color: #fca5a5;
+  font-size: 0.95rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popover-close-btn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.popover-art-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #080c14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popover-art-box .hero-sprite-25d {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.popover-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.popover-role-pill {
+  align-self: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.popover-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .hero-fullart-popover {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    top: 76px;
+    width: auto;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================================
+   PATCH UI V4 — CRIT/SPD BOX & SKILLS HEADER WITH BLUE BOLD LABELS
+   ========================================================================== */
+.hero-crit-spd-box {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+.hero-skills-section {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  display: grid;
+  gap: 5px;
+}
+
+.hero-skills-heading {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-left: 3px solid #38bdf8;
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+
+.skill-label-blue {
+  font-weight: 800;
+  color: #60a5fa;
+}
+
+/* ==========================================================================
+   PATCH UI V5 — INTERACTIVE EFFECT CHIPS & CLICK TOOLTIP
+   ========================================================================== */
+.fx-chip {
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+  user-select: none;
+}
+.fx-chip:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+.fx-chip.active {
+  box-shadow: 0 0 0 2px #f59e0b, 0 4px 12px rgba(0, 0, 0, 0.55);
+  transform: translateY(-1px);
+}
+
+.battle-effect-tooltip {
+  position: fixed;
+  bottom: 96px;
+  left: 22px;
+  max-width: 340px;
+  width: calc(100vw - 44px);
+  background: #0f1524;
+  border: 1px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+  z-index: 150;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+.battle-effect-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+.battle-effect-tooltip-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.battle-effect-tooltip-tag.buff { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid #22c55e; }
+.battle-effect-tooltip-tag.debuff { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid #ef4444; }
+.battle-effect-tooltip-tag.barrier { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid #eab308; }
+.battle-effect-tooltip-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+.battle-effect-tooltip-close:hover { color: #fff; }
+
+@media (max-width: 900px) {
+  .battle-effect-tooltip {
+    bottom: 112px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
+
+/* ==========================================================================
+   PATCH UI V6 — REAL-TIME HERO STAT INSPECTOR IN RIGHT SIDEBAR
+   ========================================================================== */
+.hero-stat-inspector {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+.hsi-header {
+  background: rgba(28, 35, 54, 0.9);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.hsi-hero-name {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  line-height: 1.25;
+}
+.hsi-hero-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.hsi-section-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent-cyan);
+  margin-top: 2px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hsi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.65);
+  line-height: 1.32;
+}
+.hsi-label {
+  color: #cbd5e1;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.hsi-val {
+  text-align: right;
+  color: #f8fafc;
+  font-weight: 600;
+  word-break: break-word;
+}
+.hsi-delta-pos {
+  color: #4ade80;
+  font-weight: 800;
+}
+.hsi-delta-neg {
+  color: #f87171;
+  font-weight: 800;
+}
+.hsi-mods {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hsi-mod-chip {
+  font-size: 0.69rem;
+  padding: 4px 7px;
+  border-radius: 6px;
+  line-height: 1.3;
+}
+.hsi-mod-chip.buff {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #bbf7d0;
+}
+.hsi-mod-chip.debuff {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+.hsi-mod-chip.aura {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #bae6fd;
+}
+
+/* ==========================================================================
+   PATCH UI V7 — IMPOSTOR LOKI AUTO-AI & STOLEN HP (RED + WHITE) BAR
+   ========================================================================== */
+.hp-bar-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 7px;
+  background: #090d16;
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.hp-main-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  transition: width 0.25s ease;
+}
+.hp-stolen-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f8fafc, #ffffff);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  transition: width 0.25s ease;
+}
+
+/* ==========================================================================
+   PATCH UI V8 — IMPOSTOR LOKI FRONT-CENTER POSITION
+   ========================================================================== */
+.enemy-board .impostor-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  min-height: 100%;
+}
+.enemy-board .impostor-col .unit-anchor:empty {
+  display: none;
+}
+
+/* ==========================================================================
+   PATCH UI V9 — FIX LOKI STEALTH/IMPOSTOR VISUAL & ACTIVE TURN FIRE EFFECT
+   ========================================================================== */
+@keyframes turnFireGlow {
+  0% {
+    box-shadow:
+      0 0 10px 2px rgba(251, 146, 60, 0.9),
+      0 0 22px 6px rgba(239, 68, 68, 0.75),
+      0 -8px 18px 2px rgba(250, 204, 21, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 0 14px 3px rgba(250, 204, 21, 0.98),
+      0 0 28px 9px rgba(249, 115, 22, 0.9),
+      0 -12px 24px 4px rgba(239, 68, 68, 0.85);
+  }
+  100% {
+    box-shadow:
+      0 0 10px 2px rgba(251, 146, 60, 0.9),
+      0 0 22px 6px rgba(239, 68, 68, 0.75),
+      0 -8px 18px 2px rgba(250, 204, 21, 0.65);
+  }
+}
+
+.unit-card.is-turn {
+  border-color: #fb923c !important;
+  animation: turnFireGlow 1.05s infinite ease-in-out !important;
+  transform: scale(1.05);
+  z-index: 25;
+}
+
+.unit-card.is-turn::before {
+  content: '🔥 GILIRAN';
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #ea580c, #f59e0b, #dc2626);
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+  white-space: nowrap;
+  z-index: 30;
+}
+
+/* Fix kartu Loki saat Stealth agar tetap jelas terbaca & tidak kelihatan glitch */
+.unit-card.stealth {
+  opacity: 0.86 !important;
+  border-style: dashed !important;
+  border-color: #94a3b8 !important;
+  filter: brightness(0.95);
+}
+
+/* ==========================================================================
+   PATCH UI V10 — ENEMY TARGETABLE & LOCKED TARGET RED (DISTINCT FROM TURN FIRE)
+   ========================================================================== */
+.unit-card.targetable {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.55) !important;
+}
+.unit-card.locked-target {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 10px rgba(239, 68, 68, 0.35) !important;
+}
+.unit-card.locked-target::after {
+  background: #dc2626 !important;
+}
+
+/* ==========================================================================
+   PATCH UI V11 — NO LOUPE BTN, RAISED HERO NAME & WHITE/GRAY BARRIER BAR
+   ========================================================================== */
+.inspect-btn-mini {
+  display: none !important;
+}
+
+.unit-card .unit-name {
+  margin: 0 0 6px 0 !important;
+  transform: translateY(-2px);
+}
+
+.barrier-fill {
+  display: block !important;
+  height: 5px !important;
+  border-radius: 3px !important;
+  margin-bottom: 3px !important;
+  transition: width 0.25s ease, background 0.25s ease !important;
+}
+
+.barrier-fill.has-barrier {
+  background: linear-gradient(90deg, #f8fafc, #ffffff) !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85) !important;
+}
+
+.barrier-fill.no-barrier {
+  width: 100% !important;
+  background: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   PATCH UI V12 — DEDICATED SHIELD BAR TRACK ABOVE HP BAR (WHITE / DIM GRAY)
+   ========================================================================== */
+.shield-bar-bg {
+  width: 100% !important;
+  height: 5px !important;
+  background: rgba(148, 163, 184, 0.22) !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  margin-bottom: 2px !important;
+  display: block !important;
+}
+
+.shield-bar-bg .barrier-fill {
+  display: block !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 3px !important;
+  transition: width 0.25s ease, background 0.25s ease !important;
+}
+
+.shield-bar-bg .barrier-fill.has-barrier {
+  background: linear-gradient(90deg, #f8fafc, #ffffff) !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9) !important;
+}
+
+.shield-bar-bg .barrier-fill.no-barrier {
+  width: 100% !important;
+  background: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   PATCH UI V13 — CLEAR TAUNT (LEFT) & STEALTH (RIGHT) INDICATORS
+   ========================================================================== */
+.unit-card .unit-side-badge {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 900;
+  z-index: 40;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes tauntBadgePulse {
+  0%, 100% { transform: translateY(-50%) scale(1); box-shadow: 0 0 10px rgba(245, 158, 11, 0.85), 0 3px 10px rgba(0,0,0,0.85); }
+  50% { transform: translateY(-50%) scale(1.16); box-shadow: 0 0 18px rgba(251, 191, 36, 1), 0 3px 12px rgba(0,0,0,0.9); }
+}
+
+.unit-card .unit-side-badge.taunt-left {
+  left: -18px;
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  border: 2px solid #fef08a;
+  color: #fff;
+  animation: tauntBadgePulse 1.15s infinite ease-in-out;
+}
+
+.unit-card .unit-side-badge.stealth-right {
+  right: -18px;
+  background: linear-gradient(135deg, #334155, #0f172a);
+  border: 2px solid #38bdf8;
+  color: #f87171;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 3px 10px rgba(0,0,0,0.9);
+}
+
+.unit-card .unit-side-badge .eye-slash {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.unit-card .unit-side-badge .eye-slash::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 3px;
+  background: #ef4444;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   PATCH UI V14 — COMBAT CALLOUT TEXTS (DEFLECT/MISS/EVADE) & HP BAR STATES
+   ========================================================================== */
+@keyframes calloutPopBounce {
+  0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+  25% { opacity: 1; transform: translateY(-18px) scale(1.28); }
+  75% { opacity: 1; transform: translateY(-34px) scale(1.08); }
+  100% { opacity: 0; transform: translateY(-52px) scale(1); }
+}
+
+.float-pop.callout-deflect {
+  color: #38bdf8 !important;
+  font-size: 1.12rem !important;
+  letter-spacing: 0.6px;
+  animation: calloutPopBounce 1.25s forwards ease-out !important;
+  text-shadow: 0 0 10px #0284c7, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000 !important;
+}
+
+.float-pop.callout-miss {
+  color: #e2e8f0 !important;
+  font-size: 1.1rem !important;
+  letter-spacing: 0.6px;
+  animation: calloutPopBounce 1.2s forwards ease-out !important;
+  text-shadow: 0 0 8px rgba(148, 163, 184, 0.9), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000 !important;
+}
+
+.float-pop.callout-evade {
+  color: #4ade80 !important;
+  font-size: 1.12rem !important;
+  letter-spacing: 0.6px;
+  animation: calloutPopBounce 1.25s forwards ease-out !important;
+  text-shadow: 0 0 10px #16a34a, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000 !important;
+}
+
+/* HP Bar Advanced Visuals:
+   - Stolen HP di ujung kanan: UNGU (#a855f7 -> #c084fc)
+   - Max HP berkurang: Merah gelap di bagian yang hilang (#450a0a)
+   - Deathproof: Ujung bar HP kuning menyala (#facc15)
+*/
+.hp-bar-row {
+  display: flex !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 7px !important;
+  background: #090d16 !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.hp-main-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626, #ef4444);
+  transition: width 0.25s ease;
+}
+
+.hp-stolen-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #9333ea, #c084fc) !important;
+  box-shadow: 0 0 6px rgba(192, 132, 252, 0.9) !important;
+  transition: width 0.25s ease;
+}
+
+.hp-reduced-fill {
+  height: 100%;
+  margin-left: auto;
+  background: linear-gradient(90deg, #450a0a, #7f1d1d) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  transition: width 0.25s ease;
+}
+
+.hp-deathproof-cap {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #facc15;
+  box-shadow: 0 0 8px #fde047, 0 0 12px rgba(250, 204, 21, 0.9);
+  border-left: 1px solid #fef9c3;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.unit-card.has-deathproof .bars-wrap .bar-bg {
+  box-shadow: 0 0 6px rgba(250, 204, 21, 0.55);
+}
+
+
+/* ==========================================================================
+   PATCH UI V2.0 — SPACING, COMPACT TURN BAR, SIDE STATUS & DRAFT FRAMING
+   ========================================================================== */
+.battle-main-area {
+  grid-template-columns: 132px 1fr 236px !important;
+}
+.turn-order-sidebar .turn-item {
+  padding: 4px 5px;
+  gap: 5px;
+  font-size: 0.68rem;
+}
+
+.battle-stage {
+  padding: 24px 36px !important;
+  gap: 28px;
+}
+.staggered-board {
+  gap: 26px !important;
+}
+.board-col {
+  gap: 22px !important;
+}
+.board-col.back-col {
+  gap: 54px !important;
+}
+
+.unit-anchor {
+  width: 156px !important;
+  min-height: 134px !important;
+  padding: 4px;
+}
+.unit-card {
+  width: 118px !important;
+  padding: 6px 6px 7px !important;
+  overflow: visible !important;
+}
+
+/* Hilangkan efek di atas kepala */
+.status-overhead {
+  display: none !important;
+}
+
+/* Efek positif & negatif di sisi kiri & kanan kartu */
+.unit-card .status-side {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 32;
+  pointer-events: auto;
+}
+.unit-card .status-left {
+  right: calc(100% + 6px);
+  align-items: flex-end;
+}
+.unit-card .status-right {
+  left: calc(100% + 6px);
+  align-items: flex-start;
+}
+.unit-card:has(.taunt-left) .status-left {
+  right: calc(100% + 36px);
+}
+.unit-card:has(.stealth-right) .status-right {
+  left: calc(100% + 36px);
+}
+
+/* Perlebar & pertinggi gambar karakter di arena */
+.unit-sprite {
+  width: 100%;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.unit-sprite .hero-sprite-25d {
+  width: 96px !important;
+  height: 80px !important;
+  border-radius: 8px !important;
+}
+
+/* Perbaikan posisi & framing gambar saat memilih karakter (Draft) */
+#screen-draft .hero-face {
+  width: 68px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#screen-draft .hero-face .hero-sprite-25d {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 10px !important;
+  border: none !important;
+}
+#screen-draft .slot-avatar {
+  width: 56px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#screen-draft .slot-avatar .hero-sprite-25d {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 8px !important;
+}
+#screen-draft .standing-figure-wrap {
+  width: 148px !important;
+  height: 168px !important;
+  overflow: hidden;
+  border-radius: 14px;
+}
+#screen-draft .standing-figure .hero-sprite-25d {
+  width: 138px !important;
+  height: 158px !important;
+  border-radius: 12px !important;
+}
+
+/* === PATCH: Jarak Atas-Bawah Formasi Arena agar Tidak Kepotong === */
+.battle-stage {
+  padding: 18px 24px 20px !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  gap: 18px;
+}
+.col, .front-col, .back-col, .formation-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.front-col {
+  gap: 22px !important;
+}
+.back-col {
+  gap: 54px !important;
+}
+.unit-anchor {
+  min-height: 112px !important;
+}
+.unit-card {
+  padding: 5px 6px !important;
+}
+
+/* Animasi Assist / Perintah Serang ke Target Utama */
+@keyframes assistPulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.35); box-shadow: 0 0 18px rgba(251, 191, 36, 0.9); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.unit-card.assist-active {
+  animation: assistPulse 0.45s ease-in-out;
+  z-index: 20;
+}
+.assist-beam-line {
+  position: absolute;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(251,191,36,0.2), #facc15, #f97316);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.9);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 45;
+  animation: assistBeamFade 0.55s ease-out forwards;
+}
+@keyframes assistBeamFade {
+  0% { opacity: 0; transform: scaleX(0.2); }
+  30% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* === PATCH V2.1: Rapatkan Baris Depan (Ares-Camazotz-Loki) agar Tidak Kepotong === */
+.battle-stage {
+  padding: 8px 26px 10px !important;
+}
+.board-col {
+  gap: 6px !important;
+}
+.board-col.front-col,
+.front-col {
+  gap: 6px !important;
+}
+.board-col.back-col,
+.back-col {
+  gap: 34px !important;
+}
+.unit-anchor {
+  min-height: 108px !important;
+  padding: 2px !important;
+}
+.unit-card {
+  padding: 4px 6px 5px !important;
+}
+
+/* Animasi Serangan Berantai (Chain Lightning / Arc) */
+.chain-arc-line {
+  position: absolute;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.95), 0 0 20px rgba(167, 139, 250, 0.75);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 55;
+  animation: chainArcFade 0.55s ease-out forwards;
+}
+@keyframes chainArcFade {
+  0% { opacity: 0; transform: scaleX(0.15); filter: brightness(1.8); }
+  30% { opacity: 1; transform: scaleX(1); filter: brightness(1.4); }
+  100% { opacity: 0; transform: scaleX(1); filter: brightness(0.9); }
+}
+
+/* Animasi Efek Bulan Sabit (Splash Attack) */
+.splash-crescent-fx {
+  position: absolute;
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  border-top-color: #38bdf8;
+  border-right-color: #fde047;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+  pointer-events: none;
+  z-index: 56;
+  transform: translate(-50%, -50%) rotate(-35deg) scale(0.45);
+  animation: crescentSlash 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes crescentSlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-85deg) scale(0.35);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(15deg) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(65deg) scale(1.38);
+  }
+}
+
+/* === PATCH V2.4: HP Steal Dark-Green Stream, Chain Lightning & 1-Row Slash === */
+.hp-stream-line {
+  position: absolute;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #064e3b, #047857, #10b981);
+  box-shadow: 0 0 12px rgba(4, 120, 87, 0.95), 0 0 22px rgba(6, 78, 59, 0.85);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 58;
+  animation: hpStreamFlow 0.55s ease-out forwards;
+}
+.hp-stream-line.distribute {
+  height: 5px;
+  background: linear-gradient(90deg, #047857, #059669, #34d399);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.9);
+}
+@keyframes hpStreamFlow {
+  0%   { opacity: 0; transform: scaleX(0.1); filter: brightness(1.6); }
+  25%  { opacity: 1; transform: scaleX(1); filter: brightness(1.25); }
+  100% { opacity: 0; transform: scaleX(1); filter: brightness(0.85); }
+}
+
+.hp-stream-orb {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #34d399 0%, #047857 55%, #064e3b 100%);
+  box-shadow: 0 0 14px #10b981, 0 0 22px #064e3b;
+  pointer-events: none;
+  z-index: 62;
+  transform: translate(-50%, -50%);
+}
+
+.chain-bolt-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 61;
+  overflow: visible;
+}
+.chain-bolt-path {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 18px #818cf8);
+  animation: boltFlash 0.36s ease-out forwards;
+}
+@keyframes boltFlash {
+  0%   { opacity: 0; stroke-dashoffset: 260; stroke-dasharray: 260; }
+  25%  { opacity: 1; stroke-dashoffset: 0; stroke-dasharray: 260; stroke: #fef08a; }
+  65%  { opacity: 0.95; stroke: #38bdf8; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke-dasharray: 260; }
+}
+
+.row-slash-beam {
+  position: absolute;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56,189,248,0), #fde047 22%, #38bdf8 55%, #f472b6 82%, rgba(244,114,182,0));
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.95), 0 0 28px rgba(253, 224, 71, 0.75);
+  pointer-events: none;
+  z-index: 59;
+  transform: translate(-50%, -50%) scaleX(0.25);
+  animation: rowSlashSweep 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes rowSlashSweep {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scaleX(0.2); }
+  30%  { opacity: 1; transform: translate(-50%, -50%) scaleX(1.06); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scaleX(1.22); }
+}
+
+/* === PATCH V2.5: Ally Flame Burst (Assist) & Pink-Black Lightning (Mind Control) === */
+.ally-flame-burst {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254,240,138,0.95) 0%, rgba(251,146,60,0.92) 38%, rgba(239,68,68,0.75) 68%, rgba(239,68,68,0) 100%);
+  box-shadow: 0 0 22px rgba(251, 146, 60, 0.95), 0 0 38px rgba(220, 38, 38, 0.85);
+  pointer-events: none;
+  z-index: 62;
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: allyFlamePop 0.46s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+@keyframes allyFlamePop {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-18deg); filter: brightness(1.8); }
+  35%  { opacity: 1; transform: translate(-50%, -50%) scale(1.18) rotate(8deg); filter: brightness(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.48) rotate(22deg); filter: brightness(0.8); }
+}
+
+.ally-flame-beam {
+  position: absolute;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(239,68,68,0.15), #fb923c 35%, #fef08a 70%, #ef4444 100%);
+  box-shadow: 0 0 16px rgba(251, 146, 60, 0.95), 0 0 28px rgba(220, 38, 38, 0.8);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 60;
+  animation: allyFlameBeam 0.44s ease-out forwards;
+}
+@keyframes allyFlameBeam {
+  0%   { opacity: 0; transform: scaleX(0.15); }
+  30%  { opacity: 1; transform: scaleX(1.04); }
+  100% { opacity: 0; transform: scaleX(1.12); }
+}
+
+.control-bolt-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 64;
+  overflow: visible;
+}
+.control-bolt-aura {
+  fill: none;
+  stroke: #09090b;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(9, 9, 11, 0.95));
+  animation: controlBoltFlash 0.44s ease-out forwards;
+}
+.control-bolt-core {
+  fill: none;
+  stroke: #c084fc;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 9px #a855f7) drop-shadow(0 0 18px #d8b4fe);
+  animation: controlBoltFlash 0.44s ease-out forwards;
+}
+@keyframes controlBoltFlash {
+  0%   { opacity: 0; stroke-dashoffset: 320; stroke-dasharray: 320; }
+  25%  { opacity: 1; stroke-dashoffset: 0; stroke-dasharray: 320; }
+  70%  { opacity: 0.95; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke-dasharray: 320; }
+}
+
+/* === PATCH V2.6: Full Effect Animations (Counter, Revive, Deathproof, Heal, Barrier, Status, Stun, Impostor, Cycle) === */
+@keyframes counterLunge {
+  0%   { transform: translateX(0) scale(1); filter: brightness(1); }
+  35%  { transform: translateX(18px) scale(1.12); filter: brightness(1.6) drop-shadow(0 0 12px #f97316); }
+  100% { transform: translateX(0) scale(1); filter: brightness(1); }
+}
+.unit-card.fx-counter {
+  animation: counterLunge 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  z-index: 42;
+}
+
+@keyframes revivePillar {
+  0%   { opacity: 0; transform: translate(-50%, -35%) scale(0.35); filter: brightness(2.2); }
+  35%  { opacity: 1; transform: translate(-50%, -50%) scale(1.22); filter: brightness(1.6); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.55); filter: brightness(0.9); }
+}
+.fx-revive-ring {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid #fef08a;
+  background: radial-gradient(circle, rgba(254,240,138,0.65) 0%, rgba(74,222,128,0.35) 55%, rgba(74,222,128,0) 75%);
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.95), inset 0 0 18px rgba(74, 222, 128, 0.85);
+  pointer-events: none;
+  z-index: 65;
+  animation: revivePillar 0.72s ease-out forwards;
+}
+
+@keyframes deathproofFlash {
+  0%   { box-shadow: 0 0 0 rgba(250, 204, 21, 0); transform: scale(1); }
+  35%  { box-shadow: 0 0 26px 6px rgba(250, 204, 21, 0.98); transform: scale(1.09); }
+  100% { box-shadow: 0 0 0 rgba(250, 204, 21, 0); transform: scale(1); }
+}
+.unit-card.fx-deathproof {
+  animation: deathproofFlash 0.55s ease-out !important;
+  border-color: #facc15 !important;
+}
+
+@keyframes healPulse {
+  0%   { opacity: 0; transform: translate(-50%, -35%) scale(0.5); }
+  35%  { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -72%) scale(1.32); }
+}
+.fx-heal-aura {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,222,128,0.72) 0%, rgba(16,185,129,0.28) 58%, rgba(16,185,129,0) 78%);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.85);
+  pointer-events: none;
+  z-index: 61;
+  animation: healPulse 0.58s ease-out forwards;
+}
+
+@keyframes barrierDome {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.65); }
+  30%  { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.22); }
+}
+.fx-barrier-dome {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 22px;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  background: radial-gradient(circle, rgba(56,189,248,0.28) 0%, rgba(255,255,255,0.14) 70%, rgba(56,189,248,0) 100%);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  z-index: 61;
+  animation: barrierDome 0.56s ease-out forwards;
+}
+
+@keyframes statusStamp {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+  30%  { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.3); }
+}
+.fx-status-ring {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px dashed var(--status-fx-color, #38bdf8);
+  box-shadow: 0 0 16px var(--status-fx-color, #38bdf8);
+  pointer-events: none;
+  z-index: 60;
+  animation: statusStamp 0.48s ease-out forwards;
+}
+
+@keyframes stunShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-7px) rotate(-3deg); }
+  40% { transform: translateX(7px) rotate(3deg); }
+  60% { transform: translateX(-5px) rotate(-2deg); }
+  80% { transform: translateX(5px) rotate(2deg); }
+}
+.unit-card.fx-stun-skip {
+  animation: stunShake 0.46s ease-in-out !important;
+  border-color: #eab308 !important;
+}
+
+@keyframes impostorSpawn {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-12deg); filter: brightness(2.5) hue-rotate(90deg); }
+  55%  { opacity: 1; transform: scale(1.14) rotate(4deg); filter: brightness(1.4); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); filter: brightness(1); }
+}
+.unit-card.fx-impostor-spawn {
+  animation: impostorSpawn 0.62s cubic-bezier(0.18, 0.89, 0.32, 1.25) !important;
+}
+
+@keyframes cycleEnergySweep {
+  0%   { opacity: 0; transform: scale(0.88); }
+  30%  { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+.fx-cycle-banner {
+  position: absolute;
+  inset: 14px;
+  border-radius: 18px;
+  border: 2px solid rgba(56, 189, 248, 0.8);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 72%);
+  box-shadow: inset 0 0 36px rgba(56, 189, 248, 0.32);
+  pointer-events: none;
+  z-index: 58;
+  animation: cycleEnergySweep 0.72s ease-out forwards;
+}
+/* === PATCH V2.7: Sword Pierce, Pink-Black Row Lightning, Persistent Stun, Tombstone Revive & Deflect Crack === */
+@keyframes swordPierceFront {
+  0%   { opacity: 0; transform: translate(-155%, -50%) scale(0.85); }
+  25%  { opacity: 1; transform: translate(-25%, -50%) scale(1.06); }
+  65%  { opacity: 1; transform: translate(-12%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(18%, -50%) scale(0.92); }
+}
+@keyframes swordPierceBack {
+  0%   { opacity: 0; transform: translate(55%, -50%) scaleX(-0.85); }
+  25%  { opacity: 1; transform: translate(-75%, -50%) scaleX(-1.06); }
+  65%  { opacity: 1; transform: translate(-88%, -50%) scaleX(-1); }
+  100% { opacity: 0; transform: translate(-118%, -50%) scaleX(-0.92); }
+}
+.fx-sword-pierce {
+  position: absolute;
+  width: 118px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 67;
+  filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.85)) drop-shadow(0 0 16px rgba(9, 9, 11, 0.95));
+}
+.fx-sword-pierce.from-front {
+  animation: swordPierceFront 1.05s cubic-bezier(0.18, 0.9, 0.32, 1) forwards;
+}
+.fx-sword-pierce.from-back {
+  animation: swordPierceBack 1.05s cubic-bezier(0.18, 0.9, 0.32, 1) forwards;
+}
+
+.row-control-bolt-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 65;
+  overflow: visible;
+}
+.row-control-bolt-aura {
+  fill: none;
+  stroke: #09090b;
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 12px rgba(9, 9, 11, 0.98));
+  animation: rowBoltFlash 1.0s ease-out forwards;
+}
+.row-control-bolt-core {
+  fill: none;
+  stroke: #f472b6;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px #ec4899) drop-shadow(0 0 20px #f9a8d4);
+  animation: rowBoltFlash 1.0s ease-out forwards;
+}
+@keyframes rowBoltFlash {
+  0%   { opacity: 0; stroke-dashoffset: 380; stroke-dasharray: 380; }
+  25%  { opacity: 1; stroke-dashoffset: 0; stroke-dasharray: 380; }
+  75%  { opacity: 0.95; }
+  100% { opacity: 0; stroke-dashoffset: 0; stroke-dasharray: 380; }
+}
+
+/* Efek Pusing Stun persisten selama status stun aktif */
+@keyframes stunDizzyOrbit {
+  0%   { transform: translate(-50%, 0) rotate(0deg); }
+  100% { transform: translate(-50%, 0) rotate(360deg); }
+}
+.fx-stun-persistent {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 78px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 52;
+  animation: stunDizzyOrbit 1.4s linear infinite;
+}
+
+/* Revive Once: Nisan muncul dari tanah -> retak -> bangkit */
+@keyframes tombstoneRiseCrack {
+  0%   { opacity: 0; transform: translate(-50%, 26px) scale(0.75); }
+  25%  { opacity: 1; transform: translate(-50%, -44%) scale(1.06); }
+  58%  { opacity: 1; transform: translate(-50%, -48%) scale(1.04); filter: brightness(1.25); }
+  82%  { opacity: 0.95; transform: translate(-50%, -56%) scale(1.18); filter: brightness(2.1); }
+  100% { opacity: 0; transform: translate(-50%, -75%) scale(1.35); filter: brightness(0.8); }
+}
+.fx-tombstone-revive {
+  position: absolute;
+  width: 96px;
+  height: 108px;
+  pointer-events: none;
+  z-index: 68;
+  animation: tombstoneRiseCrack 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Deflect: Tameng terdorong ke belakang lalu retak */
+@keyframes deflectShieldPushCrack {
+  0%   { opacity: 0; transform: translate(-50%, -50%) translateX(0) scale(0.85); }
+  25%  { opacity: 1; transform: translate(-50%, -50%) translateX(6px) scale(1.08); }
+  62%  { opacity: 1; transform: translate(-50%, -50%) translateX(28px) scale(1.04); filter: brightness(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translateX(44px) scale(1.22); filter: brightness(0.7); }
+}
+.fx-deflect-shield {
+  position: absolute;
+  width: 92px;
+  height: 98px;
+  pointer-events: none;
+  z-index: 66;
+  animation: deflectShieldPushCrack 1.05s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
 

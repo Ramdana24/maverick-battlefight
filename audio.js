@@ -1,8 +1,7 @@
 /* ==========================================================================
-   MAVERICK BATTLEFIGHT v1.0 — ORIGINAL SYNTHESIZER AUDIO ENGINE
+   MAVERICK BATTLEFIGHT v2.0 — AUDIO ENGINE (NO BATTLE BGM)
    Created & Designed by Ramdana Damarjati
    ========================================================================== */
-
 const SoundEngine = {
   ctx: null,
   musicEnabled: true,
@@ -17,9 +16,7 @@ const SoundEngine = {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
     }
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
-    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
   },
 
   toggleMusic() {
@@ -30,12 +27,8 @@ const SoundEngine = {
     const btnBattle = document.getElementById('btn-battle-music');
     if (btnMain) btnMain.textContent = label;
     if (btnBattle) btnBattle.textContent = this.musicEnabled ? '🎵' : '🔇';
-
-    if (this.musicEnabled) {
-      this.startBgm(this.currentMode || 'menu');
-    } else {
-      this.stopBgm();
-    }
+    if (this.musicEnabled) this.startBgm(this.currentMode || 'menu');
+    else this.stopBgm();
   },
 
   toggleSfx() {
@@ -53,56 +46,75 @@ const SoundEngine = {
     const gain = this.ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
-
     gain.gain.setValueAtTime(0.001, now);
     gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
     osc.connect(gain);
     gain.connect(this.ctx.destination);
     osc.start(now);
     osc.stop(now + duration + 0.02);
   },
 
+  playTaiko(gainVal = 0.22, delay = 0) {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime + delay;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(118, now);
+    osc.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+    osc.connect(gain);
+    gain.connect(this.ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.30);
+  },
+
+  playBrassLow(freq, duration = 0.65, gainVal = 0.055, delay = 0) {
+    if (!this.ctx || !freq) return;
+    [1, 1.006].forEach(ratio => {
+      const now = this.ctx.currentTime + delay;
+      const osc = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq * ratio, now);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(420, now);
+      filter.frequency.exponentialRampToValueAtTime(920, now + 0.18);
+      filter.frequency.exponentialRampToValueAtTime(360, now + duration);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(gainVal, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.04);
+    });
+  },
+
   startBgm(mode = 'menu') {
     this.currentMode = mode;
-    if (!this.musicEnabled) return;
-    this.init();
     this.stopBgm();
+    if (!this.musicEnabled || mode === 'battle') return; // Musik battle dikosongkan
+    this.init();
     this.isPlayingMusic = true;
     this.stepIndex = 0;
 
     const menuMelody = [293.66, 349.23, 440.00, 523.25, 440.00, 392.00, 349.23, 329.63];
     const menuBass   = [146.83, 146.83, 174.61, 174.61, 130.81, 130.81, 110.00, 110.00];
 
-    const battleMelody = [
-      293.66, 440.00, 415.30, 440.00, 523.25, 440.00, 349.23, 392.00,
-      293.66, 440.00, 587.33, 523.25, 440.00, 392.00, 349.23, 329.63
-    ];
-    const battleBass   = [
-      146.83, 146.83, 146.83, 146.83, 174.61, 174.61, 130.81, 130.81,
-      146.83, 146.83, 196.00, 196.00, 174.61, 174.61, 110.00, 110.00
-    ];
-
-    const tempoMs = mode === 'battle' ? 260 : 480;
-
     this.musicTimer = setInterval(() => {
-      if (!this.musicEnabled || !this.isPlayingMusic) return;
-      if (mode === 'battle') {
-        const note = battleMelody[this.stepIndex % battleMelody.length];
-        const bass = battleBass[this.stepIndex % battleBass.length];
-        this.playTone(note, 'triangle', 0.24, 0.055);
-        if (this.stepIndex % 2 === 0) {
-          this.playTone(bass, 'sawtooth', 0.28, 0.04);
-        }
-      } else {
-        const note = menuMelody[this.stepIndex % menuMelody.length];
-        const bass = menuBass[this.stepIndex % menuBass.length];
-        this.playTone(note, 'sine', 0.45, 0.06);
-        this.playTone(bass, 'triangle', 0.48, 0.045);
-      }
+      if (!this.musicEnabled || !this.isPlayingMusic || this.currentMode !== 'menu') return;
+      const note = menuMelody[this.stepIndex % menuMelody.length];
+      const bass = menuBass[this.stepIndex % menuBass.length];
+      this.playTone(note, 'sine', 0.45, 0.06);
+      this.playTone(bass, 'triangle', 0.48, 0.045);
       this.stepIndex++;
-    }, tempoMs);
+    }, 480);
   },
 
   stopBgm() {
@@ -142,8 +154,8 @@ const SoundEngine = {
   sfxUltimate() {
     if (!this.sfxEnabled) return;
     this.init();
-    this.playTone(220, 'sawtooth', 0.35, 0.16);
-    this.playTone(329.63, 'triangle', 0.35, 0.15, 0.08);
+    this.playTaiko(0.28);
+    this.playBrassLow(220, 0.5, 0.09);
     this.playTone(440, 'triangle', 0.40, 0.16, 0.16);
     this.playTone(659.25, 'sine', 0.45, 0.18, 0.24);
   }
