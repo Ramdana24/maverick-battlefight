@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maverick Battlefight v1.0 — By Ramdana Damarjati</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box" id="modal-box">
+      <h2 id="modal-title">Judul Modal</h2>
+      <p id="modal-desc">Deskripsi modal</p>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- 1. LAYAR UTAMA -->
+  <section id="screen-main" class="screen active">
+    <div class="main-bg-glow"></div>
+    <div class="main-container">
+      <div class="version-badge">VERSION 1.0 • 5V5 TACTICAL TURN-BASED</div>
+      <h1 class="game-title">MAVERICK<br><span>BATTLEFIGHT</span></h1>
+      <p class="creator-credit">Created & Designed by <strong>Ramdana Damarjati</strong></p>
+
+      <div class="menu-buttons">
+        <button class="btn-primary" onclick="UI.openDifficultySelect()">⚔️ START GAME</button>
+        <button class="btn-secondary" onclick="UI.showScreen('screen-challenge')">🔥 CHALLENGE <span id="active-challenge-badge" class="badge-count">0</span></button>
+        <button class="btn-secondary" onclick="UI.openGuide()">📖 PANDUAN</button>
+        <button class="btn-danger" onclick="UI.confirmExitGame()">🚪 EXIT</button>
+      </div>
+
+      <div class="audio-bar">
+        <button id="btn-music-toggle" class="btn-small" onclick="SoundEngine.toggleMusic()">🎵 Musik: ON</button>
+        <button id="btn-sfx-toggle" class="btn-small" onclick="SoundEngine.toggleSfx()">🔊 SFX: ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LAYAR PILIH KESULITAN -->
+  <section id="screen-difficulty" class="screen">
+    <div class="panel-header">
+      <button class="btn-back" onclick="UI.showScreen('screen-main')">⬅ Kembali ke Layar Utama</button>
+      <h2>PILIH TINGKAT KESULITAN</h2>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="difficulty-grid">
+      <div class="diff-card" onclick="Game.selectDifficulty('medium')">
+        <div class="diff-icon">🛡️</div>
+        <h3>MEDIUM</h3>
+        <p class="diff-sub">Standar Strategis</p>
+        <ul>
+          <li>Komposisi 5 hero musuh acak berimbang.</li>
+          <li>AI menyerang secara taktis namun belum menyimpan kombo.</li>
+          <li>Cocok untuk mengenal skill 34 karakter mitologi.</li>
+        </ul>
+        <button class="btn-primary">Pilih Medium</button>
+      </div>
+
+      <div class="diff-card hard" onclick="Game.selectDifficulty('hard')">
+        <div class="diff-icon">⚔️</div>
+        <h3>SULIT</h3>
+        <p class="diff-sub">Taktik Terkoordinasi</p>
+        <ul>
+          <li>Tim musuh memiliki sinergi Tanker, Support, dan Striker.</li>
+          <li>AI menghapus Buff sebelum menyerang & mengincar target lemah.</li>
+          <li>Membutuhkan penempatan formasi 3-2 yang cermat.</li>
+        </ul>
+        <button class="btn-primary">Pilih Sulit</button>
+      </div>
+
+      <div class="diff-card expert" onclick="Game.selectDifficulty('expert')">
+        <div class="diff-icon">👑</div>
+        <h3>EXPERT</h3>
+        <p class="diff-sub">Kombinasi Meta & AI Maksimal</p>
+        <ul>
+          <li>Musuh memakai <strong>5 Hero Meta Sinergi Tinggi</strong>.</li>
+          <li>AI mengunci Support/Controller & memaksimalkan Assist.</li>
+          <li>Ujian sejati racikan timmu!</li>
+        </ul>
+        <button class="btn-primary">Pilih Expert</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LAYAR CHALLENGE -->
+  <section id="screen-challenge" class="screen">
+    <div class="panel-header">
+      <button class="btn-back" onclick="UI.showScreen('screen-main')">⬅ Kembali ke Layar Utama</button>
+      <h2>MODE CHALLENGE (MODIFIER MUSUH)</h2>
+      <button class="btn-small" onclick="Game.resetChallenges()">Reset Semua</button>
+    </div>
+    <p class="panel-subtitle">Aktifkan satu atau beberapa kutukan tantangan untuk menguji batas maksimal timmu di mode Start Game!</p>
+    <div id="challenge-list" class="challenge-grid"></div>
+  </section>
+
+  <!-- 4. LAYAR PANDUAN -->
+  <section id="screen-guide" class="screen">
+    <div class="panel-header">
+      <button class="btn-back" onclick="UI.showScreen('screen-main')">⬅ Kembali ke Layar Utama</button>
+      <h2>PANDUAN MAVERICK BATTLEFIGHT</h2>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="guide-tabs">
+      <button class="tab-btn active" onclick="UI.switchGuideTab('basics', this)">1. Dasar & Formasi 5v5</button>
+      <button class="tab-btn" onclick="UI.switchGuideTab('statuses', this)">2. Kamus 4 Warna Status</button>
+      <button class="tab-btn" onclick="UI.switchGuideTab('formulas', this)">3. Rumus Damage & PRD</button>
+      <button class="tab-btn" onclick="UI.switchGuideTab('roster', this)">4. Direktori 34 Karakter</button>
+    </div>
+
+    <div id="guide-content" class="guide-content"></div>
+  </section>
+
+  <!-- 5. LAYAR PILIHAN HERO -->
+  <section id="screen-draft" class="screen">
+    <div class="panel-header">
+      <button class="btn-back" onclick="UI.showScreen('screen-main')">🚪 Keluar ke Layar Utama</button>
+      <div class="draft-title-box">
+        <h2>PILIH 5 HERO TIMMU</h2>
+        <span id="draft-mode-info">Kesulitan: MEDIUM • Maksimal 2 Hero per Role</span>
+      </div>
+      <div class="draft-actions">
+        <button class="btn-small" onclick="Draft.autoFill()">🎲 Acak Tim</button>
+        <button class="btn-small" onclick="Draft.clearTeam()">🗑️ Kosongkan</button>
+        <button id="btn-start-battle" class="btn-primary" disabled onclick="Battle.start()">🔥 MULAI PERTARUNGAN</button>
+      </div>
+    </div>
+
+    <div class="draft-layout">
+      <div class="draft-preview-panel">
+        <h3>FORMASI TIM (3 DEPAN - 2 BELAKANG)</h3>
+        <div class="role-counter-bar" id="role-counter-bar">
+          <span>🛡️ Tanker: <b>0/2</b></span>
+          <span>⚔️ Striker: <b>0/2</b></span>
+          <span>🌀 Controller: <b>0/2</b></span>
+          <span>💚 Support: <b>0/2</b></span>
+        </div>
+
+        <div class="staggered-formation-preview">
+          <div class="form-row-label">BARIS DEPAN (A • B • C)</div>
+          <div class="form-row front">
+            <div class="slot-card" data-slot="0" onclick="Draft.removeSlot(0)"></div>
+            <div class="slot-card" data-slot="1" onclick="Draft.removeSlot(1)"></div>
+            <div class="slot-card" data-slot="2" onclick="Draft.removeSlot(2)"></div>
+          </div>
+          <div class="form-row-label">BARIS BELAKANG (D di antara A-B • E di antara B-C)</div>
+          <div class="form-row back">
+            <div class="slot-card" data-slot="3" onclick="Draft.removeSlot(3)"></div>
+            <div class="slot-card" data-slot="4" onclick="Draft.removeSlot(4)"></div>
+          </div>
+        </div>
+
+        <div id="hero-standing-showcase" class="standing-showcase">
+          <p class="placeholder-text">Klik kartu karakter di sebelah kanan untuk melihat animasi berdiri dan detail kemampuannya.</p>
+        </div>
+      </div>
+
+      <div class="draft-roster-panel">
+        <div id="roster-sorted-container" class="roster-sorted-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. LAYAR ARENA PERTARUNGAN -->
+  <section id="screen-battle" class="screen">
+    <div class="battle-topbar">
+      <div class="battle-left-controls">
+        <button class="btn-danger-small" onclick="Battle.confirmExitToDraft()">⬅ Keluar ke Pilihan Hero</button>
+        <span id="arena-location-badge" class="location-badge">🏔️ Puncak Awan Kuno</span>
+      </div>
+
+      <div class="battle-center-info">
+        <span id="battle-turn-counter">GILIRAN 1</span>
+        <span id="battle-diff-badge" class="diff-pill">MEDIUM</span>
+      </div>
+
+      <div class="battle-right-controls">
+        <div class="speed-selector">
+          <span>Speed:</span>
+          <button class="speed-btn active" data-speed="1" onclick="Battle.setSpeed(1, this)">1x</button>
+          <button class="speed-btn" data-speed="1.5" onclick="Battle.setSpeed(1.5, this)">1.5x</button>
+          <button class="speed-btn" data-speed="2" onclick="Battle.setSpeed(2, this)">2x</button>
+        </div>
+        <button id="btn-battle-music" class="btn-small" onclick="SoundEngine.toggleMusic()">🎵</button>
+      </div>
+    </div>
+
+    <div class="battle-main-area">
+      <aside class="turn-order-sidebar">
+        <div class="turn-sidebar-title">URUTAN GILIRAN</div>
+        <div id="turn-order-list" class="turn-order-list"></div>
+      </aside>
+
+      <div id="battle-stage" class="battle-stage">
+        <div id="floating-texts-layer" class="floating-texts-layer"></div>
+
+        <div class="team-side player-side">
+          <div class="side-label">TIM KITA</div>
+          <div class="staggered-board player-board">
+            <div class="board-col back-col">
+              <div class="unit-anchor" id="player-slot-3"></div>
+              <div class="unit-anchor" id="player-slot-4"></div>
+            </div>
+            <div class="board-col front-col">
+              <div class="unit-anchor" id="player-slot-0"></div>
+              <div class="unit-anchor" id="player-slot-1"></div>
+              <div class="unit-anchor" id="player-slot-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="team-side enemy-side">
+          <div class="side-label">TIM MUSUH</div>
+          <div class="staggered-board enemy-board">
+            <div class="board-col front-col">
+              <div class="unit-anchor" id="enemy-slot-0"></div>
+              <div class="unit-anchor" id="enemy-slot-1"></div>
+              <div class="unit-anchor" id="enemy-slot-2"></div>
+            </div>
+            <div class="board-col back-col">
+              <div class="unit-anchor" id="enemy-slot-3"></div>
+              <div class="unit-anchor" id="enemy-slot-4"></div>
+            </div>
+            <div class="board-col impostor-col">
+              <div class="unit-anchor" id="enemy-slot-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="battle-log-sidebar">
+        <div class="turn-sidebar-title">CATATAN PERTEMPURAN</div>
+        <div id="battle-log-list" class="battle-log-list"></div>
+      </aside>
+    </div>
+
+    <div class="battle-bottombar">
+      <div id="active-unit-banner" class="active-unit-banner">
+        <span>Menunggu Giliran...</span>
+      </div>
+
+      <div class="skill-panel-wrapper">
+        <div id="skill-tooltip" class="skill-tooltip hidden">
+          <div class="tooltip-header">
+            <strong id="tooltip-name">Nama Skill</strong>
+            <span id="tooltip-cost">Energi: 0/0</span>
+          </div>
+          <p id="tooltip-desc">Deskripsi efek skill...</p>
+        </div>
+
+        <div id="skill-buttons-container" class="skill-buttons-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="audio.js"></script>
+  <script src="heroes.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
+
