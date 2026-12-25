@@ -182,8 +182,8 @@
   /* ---------- Potongan gambar hero: kotak pas per karakter, tanpa gepeng ---------- */
   const K = 2688 / 658; // koordinat diukur pada pratinjau selebar 658 px
   const GRID = { // [pusatX tiap kolom], atas, tinggi, lebar
-    tanker: [[[94, 251, 407, 563], 61, 126, 148], [[94, 251, 407, 563], 219, 127, 148]],
-    striker: [[[68, 172, 276, 381, 485, 589], 61, 119, 96], [[119, 224, 328, 433, 538], 219, 119, 96]],
+    tanker: [[[94, 251, 407, 563], 70, 99, 100], [[94, 251, 407, 563], 228, 99, 100]],
+    striker: [[[66, 170, 274, 379, 483, 587], 65, 112, 76], [[117, 222, 326, 431, 536], 223, 112, 76]],
     controller: [[[77, 203, 329, 454, 580], 56, 122, 108], [[77, 203, 329, 454, 580], 210, 126, 108]],
     support: [[[74, 201, 329, 456, 583], 86, 224, 114]]
   };
@@ -192,7 +192,7 @@
     const cfg = this.MAP[hero.id];
     if (!cfg) return fallback.call(this, hero);
     const [sheet, col, row] = cfg, [xs, y, h, w] = GRID[sheet][row];
-    return `<svg class="hero-sprite-25d" style="width:auto!important;max-width:100%;aspect-ratio:${w}/${h}" viewBox="${(xs[col] - w / 2) * K} ${y * K} ${w * K} ${h * K}" preserveAspectRatio="xMidYMid meet"><image href="assets/rosters/${sheet}.jpeg" width="2688" height="1512"/></svg>`;
+    return `<svg class="hero-sprite-25d" style="max-width:100%;aspect-ratio:${w}/${h}" viewBox="${(xs[col] - w / 2) * K} ${y * K} ${w * K} ${h * K}" preserveAspectRatio="xMidYMax meet"><image href="assets/rosters/${sheet}.jpeg" width="2688" height="1512"/></svg>`;
   };
 
   /* Ikon status: pakai emoji (potongan statuses.jpeg sering meleset) */

@@ -124,6 +124,8 @@
     #hero-stat-inspector{display:none!important}
     #rt-stats{overflow-y:auto;min-height:0;flex:1;padding:6px}
     .easy-tip{font-size:11px;color:#86efac}
+    #screen-draft .hero-pick-card .hero-face{width:100%!important;max-width:92px;height:auto!important;aspect-ratio:3/4;margin:0 auto 8px!important;padding:4px!important;box-sizing:border-box;overflow:hidden;border-radius:10px!important;background:#0b1220!important;display:flex!important;align-items:flex-end;justify-content:center}
+    #screen-draft .hero-pick-card .hero-face svg.hero-sprite-25d{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:6px}
     @media (orientation:landscape) and (max-height:520px){.easy-tip{font-size:9px}#screen-battle .v4-est{display:none}}
   </style>`);
 })();
