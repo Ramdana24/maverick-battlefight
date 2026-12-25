@@ -69,12 +69,13 @@ const SkillTextFormat = (() => {
       if (!u.alive) return;
       // Anansi: +20% Bonus Max HP ke seluruh sekutu
       if (u._baseMaxHp == null) u._baseMaxHp = u.maxHp;
-      const targetMax = hasAliveHero(u.side, 'anansi')
-        ? Math.round(u._baseMaxHp * 1.20)
-        : u._baseMaxHp;
-      if (targetMax !== u.maxHp) {
+      // v4.1: hanya tambah/cabut bonus aura, supaya Max HP curian tidak ter-reset
+      const aura = hasAliveHero(u.side, 'anansi');
+      if (aura !== !!u._aura) {
         const ratio = u.hp / Math.max(1, u.maxHp);
-        u.maxHp = targetMax;
+        const bonus = aura ? Math.round(u.maxHp * 0.20) : -u._aura;
+        u._aura = aura ? bonus : 0;
+        u.maxHp = Math.max(1, u.maxHp + bonus);
         u.hp = Math.max(1, Math.min(u.maxHp, Math.round(u.maxHp * ratio)));
       }
       // Skadi: Mengurangi total Barrier musuh sebesar 35%
@@ -775,7 +776,7 @@ const SkillTextFormat = (() => {
     const currentMax = Math.max(1, u.maxHp || 1);
     const stolen = Math.max(0, Math.round(u.stolenHpBonus || 0));
     const reducedMax = Math.max(0, baseMax - currentMax);
-    const totalScale = Math.max(1, baseMax + stolen);
+    const totalScale = Math.max(1, Math.max(baseMax, currentMax) + stolen); // v4.1: Max HP bisa melebihi nilai awal
 
     const hpPct = Math.min(100, Math.max(0, (Math.max(0, u.hp) / totalScale) * 100));
     const stolenPct = Math.min(100 - hpPct, Math.max(0, (stolen / totalScale) * 100));
