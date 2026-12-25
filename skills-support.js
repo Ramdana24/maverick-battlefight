@@ -81,7 +81,7 @@
   wrap('dealDamage', (o, a, t, pct, opts) => {
     const out = o(a, t, pct, opts);
     if (is(t, 'morrigan') && low(t, .5) && !t.p50) { t.p50 = true; give(t, ['stealth'], 2); heal(t, (t.maxHp - t.hp) * .3); }
-    if (is(t, 'skadi') && low(t, .5) && !t.p50) { t.p50 = true; const x = mix(B.getAllies(t).filter(u => u !== t && movable(u).length))[0]; if (x) spread(x, movable(x), [t]); B.addBarrier(t, Math.round(t.maxHp * .2)); }
+    if (is(t, 'skadi') && low(t, .5) && !t.p50) { t.p50 = true; const x = mix(B.getAllies(t).filter(u => u !== t && movable(u).length))[0]; if (x) spread(x, movable(x), [t]); B.addBarrier(t, Math.round(t.maxHp * .2)); give(t, ['regeneration'], 2, 2); }
     if (t && low(t, .25)) B.getAllies(t).filter(u => u !== t && is(u, 'baldur')).forEach(b => { t.saved ||= 0; if (t.saved < 2) { t.saved++; heal(t, b.maxHp * .1); } });
     if (is(t, 'baldur') && low(t, .3) && !t.p30) { t.p30 = true; B.getEnemies(t).forEach(e => { passive(t, e, 200, { piercing: true }); curse(t, e, ['silent'], 1); }); }
     return out;

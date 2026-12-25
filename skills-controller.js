@@ -55,7 +55,7 @@
     if (!has(a, 'precision') && Math.random() < dodge) B.floatText(t, 'DODGE!', '#38bdf8');
     else {
       if (is(a, 'prometheus') && low(t, .25)) pct *= 1.15;
-      if (B.getEnemies(a).some(e => is(e, 'babayaga') && B.getAllies(e).reduce((n, x) => n + x.hp, 0) / B.getAllies(e).reduce((n, x) => n + x.maxHp, 0) < .25)) opts = { ...opts, bonusCrit: (opts.bonusCrit || 0) - .25 };
+      if (B.getEnemies(a).some(e => is(e, 'babayaga') && B.getAllies(e).reduce((n, x) => n + x.hp, 0) / B.getAllies(e).reduce((n, x) => n + x.maxHp, 0) < .25)) opts = { ...opts, bonusCrit: (opts.bonusCrit || 0) - .20 };
       if (is(a, 'wukong')) opts = { ...opts, bonusCritDmg: (opts.bonusCritDmg || 0) + .15 };
       out = o(a, t, pct, opts);
     }
@@ -76,7 +76,7 @@
   wrap('triggerOnSpawnPassives', o => { o(); B.units.forEach(u => { if (u.hero.id === 'raijin') give(u, ['speed_up'], 1); if (u.hero.id === 'oberon') give(u, ['evade'], 2); }); });
   wrap('startUnitTurn', (o, u) => {
     if (u.alive) {
-      B.getEnemies(u).filter(e => is(e, 'babayaga')).forEach(() => { const l = B.getAllies(u).filter(x => x !== u); if (l.length) control(mix(l)[0], u, .75); });
+      B.getEnemies(u).filter(e => is(e, 'babayaga')).forEach(() => { const l = B.getAllies(u).filter(x => x !== u); if (l.length) control(mix(l)[0], u, .70); });
       if (is(u, 'jormungandr')) { u.base ||= u.maxHp; B.getEnemies(u).forEach(e => {
         const n = Math.max(0, Math.min(Math.round(e.maxHp * .02), Math.round(u.base * .25) - (u.stolen || 0), e.hp - 1));
         if (n && !has(u, 'tragedy')) { u.stolen = (u.stolen || 0) + n; e.maxHp -= n; e.hp = Math.min(e.hp - n, e.maxHp); u.maxHp += n; u.hp += n; } }); }

@@ -40,7 +40,7 @@
   wrap('dealDamage', (o, a, t, pct, opts = {}) => {
     if (!t?.alive) return 0;
     if (a === counterBy) { pct = basic(a); counterBy = null; } // counter = damage Basic
-    const dodge = is(t, 'nyx') ? .25 : is(t, 'fujin') ? .2 : 0;
+    const dodge = is(t, 'nyx') ? .25 : is(t, 'fujin') ? .15 : 0;
     if (!has(a, 'precision') && Math.random() < dodge) { B.floatText(t, 'DODGE!', '#38bdf8'); if (is(t, 'fujin')) cleanse(t, 1); return 0; }
     const x = { ...opts };
     const add = (c, d = 0) => { x.bonusCrit = (x.bonusCrit || 0) + c; x.bonusCritDmg = (x.bonusCritDmg || 0) + d; };
@@ -71,7 +71,7 @@
     if (low(t, .25) && !t.p_cam) { t.p_cam = true; B.getEnemies(t).filter(e => is(e, 'camazotz')).forEach(c => bar(c, 10)); }
     if (low(t, .3) && !t.p_fu && ['Controller', 'Striker'].includes(t.hero.role)) {
       const f = B.getEnemies(t).find(e => is(e, 'fujin'));
-      if (f) { t.p_fu = true; strip(t, 3, true); passive(f, t, basic(f)); curse(f, t, ['stun'], 1); }
+      if (f && !f.usedFu) { f.usedFu = true; t.p_fu = true; strip(t, 3, true); passive(f, t, basic(f)); curse(f, t, ['stun'], 1); }
     }
     return out;
   });

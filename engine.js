@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MAVERICK BATTLEFIGHT v2.0 — CORE COMBAT & UI ENGINE
+   MAVERICK BATTLEFIGHT v4.0 — CORE COMBAT & UI ENGINE
    Created & Designed by Ramdana Damarjati
    ========================================================================== */
 const HeroArt = {
@@ -280,14 +280,14 @@ const UI = {
   confirmExitGame() {
     SoundEngine.sfxSelect();
     this.showModal(
-      'Keluar dari Maverick Battlefight v2.0?',
+      'Keluar dari Maverick Battlefight v4.0?',
       'Terima kasih telah bermain game karya Ramdana Damarjati. Apakah Anda yakin ingin menutup permainan?',
       [
         { text: 'Batal', cls: 'btn-secondary', action: () => this.closeModal() },
         { text: 'Ya, Keluar', cls: 'btn-danger', action: () => {
             SoundEngine.stopBgm();
             window.close();
-            document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b0e17;color:#f59e0b;text-align:center;"><h1>MAVERICK BATTLEFIGHT v2.0</h1><p style="color:#94a3b8;">Created by Ramdana Damarjati — Sesi permainan ditutup.</p><button onclick="location.reload()" style="padding:10px 20px;border-radius:8px;background:#f59e0b;font-weight:700;cursor:pointer;">Muat Ulang Game</button></div>';
+            document.body.innerHTML = '<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#0b0e17;color:#f59e0b;text-align:center;"><h1>MAVERICK BATTLEFIGHT v4.0</h1><p style="color:#94a3b8;">Created by Ramdana Damarjati — Sesi permainan ditutup.</p><button onclick="location.reload()" style="padding:10px 20px;border-radius:8px;background:#f59e0b;font-weight:700;cursor:pointer;">Muat Ulang Game</button></div>';
           }
         }
       ]
