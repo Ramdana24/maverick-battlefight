@@ -42,3 +42,29 @@ window.TAGS = {
     return spawn.apply(this, a);
   };
 })();
+
+/* v5.1 */
+(() => {
+  const B = Battle, get = id => HERO_DATABASE.find(h => h.id === id);
+  HERO_DATABASE.forEach(h => { if (h.role === 'Controller') h.focus = Math.round(h.focus * 0.9); });
+  const hades = get('hades'); hades.speed = 128; hades.skills.basic.desc = hades.skills.basic.desc.replace('300%', '200%');
+  ['hanxinye', 'prometheus'].forEach(id => { const h = get(id); h.critBonus = 0.05; h.skills.passive.desc += ' Basic Crit +5% (statistik dasar).'; });
+  STATUS_DEFS.defense_up.desc = 'Armor +100% dan Resistance +50%.';
+  STATUS_DEFS.defense_down.desc = 'Armor -50% dan Resistance -33%.';
+  STATUS_DEFS.precision.desc = 'Serangan tidak dapat dielak (Evade/Blind), Focus +60% saat memasang debuff, dan lebih mudah menembus Deflect.';
+  const AURA = { anansi: 'Max HP seluruh tim +20%', baldur: 'Armor seluruh tim +25% dari Armor dasar', skadi: 'Barrier musuh berkurang 35%',
+    morrigan: 'Crit seluruh tim +10% dan Crit Damage +15%', asclepius: 'tiap awal giliran, sekutu memulihkan 10% HP yang hilang' };
+  Object.entries(AURA).forEach(([id, t]) => get(id).skills.passive.desc += ` Aura (selama hidup): ${t}.`);
+
+  const wrap = (n, f) => { const o = B[n]; B[n] = function (...a) { return f.call(this, o.bind(this), ...a); }; };
+  wrap('dealDamage', (o, a, t, pct, opts = {}) => o(a, t, pct, a?.hero.critBonus ? { ...opts, bonusCrit: (opts.bonusCrit || 0) + a.hero.critBonus } : opts));
+  /* Buff yang didapat di giliran sendiri tidak dikurangi di akhir giliran itu */
+  wrap('triggerOnSpawnPassives', (o, ...a) => { B.turnUnit = null; return o(...a); });
+  wrap('startUnitTurn', (o, u) => { B.turnUnit = u; return o(u); });
+  wrap('addStatus', (o, t, k, d = 1, ...r) => {
+    const ok = o(t, k, d, ...r);
+    if (ok && t === B.turnUnit && STATUS_DEFS[k].cat.startsWith('buff')) { const s = t.statuses.find(x => x.key === k); if (s && s.duration <= d) s.fresh = true; }
+    return ok;
+  });
+  wrap('tickUnitStatuses', (o, u) => { u.statuses.forEach(s => { if (s.fresh) { s.duration++; delete s.fresh; } }); B.turnUnit = null; return o(u); });
+})();

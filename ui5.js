@@ -47,7 +47,7 @@
   }
   function info(h) {
     const u = Battle.createUnitInstance(h, 'player', 0); // sama persis dengan yang dipakai di arena
-    const stats = [['HP', u.maxHp], ['Damage', u.baseDmg], ['Armor', u.baseArmor], ['Speed', u.baseSpeed], ['Focus', u.focus], ['Resistance', u.res], ['Crit Rate', '10%'], ['Crit Damage', '150%'], ['Special (awal/biaya)', `${u.specEnergy}/${h.specCost}`], ['Ultimate (awal/biaya)', `${u.ultEnergy}/${h.ultCost}`]];
+    const stats = [['HP', u.maxHp], ['Damage', u.baseDmg], ['Armor', u.baseArmor], ['Speed', u.baseSpeed], ['Focus', u.focus], ['Resistance', u.res], ['Crit Rate', `${10 + (h.critBonus || 0) * 100}%`], ['Crit Damage', '150%'], ['Special (awal/biaya)', `${u.specEnergy}/${h.specCost}`], ['Ultimate (awal/biaya)', `${u.ultEnergy}/${h.ultCost}`]];
     const found = new Set();
     const skills = [['passive', 'Pasif'], ['basic', 'Basic'], ['special', 'Special'], ['ultimate', 'Ultimate']].map(([k, l]) => `<p><b class="t">${l}: ${h.skills[k].name}</b><br>${paint(h.skills[k].desc, found)}</p>`).join('');
     const effects = [...found].sort((a, b) => (a === 'barrier' ? 'm' : color(a)).localeCompare(b === 'barrier' ? 'm' : color(b))).map(k => k === 'barrier'

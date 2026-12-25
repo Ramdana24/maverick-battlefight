@@ -128,7 +128,7 @@
       (a, t, hit) => around(t).forEach(e => { strip(e, 3); hit(e, 400); curse(a, e, ['heal_block', 'tragedy'], 2); }),
       (a, t, hit) => { t.barrier = 0; strip(t, 99, true); hit(t, 500, { piercing: true }); curse(a, t, ['stun', 'tragedy'], 2); }],
     hades: [
-      (a, t, hit) => { hit(t, 300); if (Math.random() < .5) give(a, ['evade'], 2); },
+      (a, t, hit) => { hit(t, 200); if (Math.random() < .5) give(a, ['evade'], 2); },
       (a, t, hit, all) => { give(a, ['stealth'], 2); let n = 0; all.forEach(e => { hit(e, 280); n += strip(e, 2, true); curse(a, e, ['disrupt', 'defense_down'], 1); }); bar(a, 2 * n); },
       (a, t, hit, all) => { shorten(t, 2); const pool = [t, ...[...all, ...all].filter((e, i, l) => e !== t || i !== l.indexOf(t)).sort(() => Math.random() - .5)].slice(0, 3 + (Math.random() * 3 | 0));
         pool.forEach(e => { hit(e, 300, { piercing: true, bonusCrit: e.barrier ? .3 : 0 }); curse(a, e, ['trauma', 'corrupt'], 1); }); }]

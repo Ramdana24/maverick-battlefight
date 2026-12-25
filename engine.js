@@ -635,9 +635,13 @@ const Battle = {
     return Math.round(dmg);
   },
 
+  getEffectiveResist(u) {
+    return Math.round(u.res * (this.hasStatus(u, 'defense_up') ? 1.5 : 1) / (this.hasStatus(u, 'defense_down') ? 1.5 : 1));
+  },
+
   getEffectiveArmor(u) {
     let arm = u.baseArmor;
-    if (this.hasStatus(u, 'defense_up')) arm *= 1.50;
+    if (this.hasStatus(u, 'defense_up')) arm *= 2;
     if (this.hasStatus(u, 'defense_down')) arm *= 0.50;
     return Math.max(0, Math.round(arm));
   },
@@ -686,7 +690,8 @@ const Battle = {
           return false;
         }
       }
-      const chance = hasPrec && !hasDefl ? 0.95 : source ? Math.max(0.15, Math.min(0.95, source.focus / (source.focus + target.res) + 0.25)) : 1;
+      const foc = source ? source.focus * (hasPrec ? 1.6 : 1) : 0; // v5.1: Precision = Focus +60%
+      const chance = source ? Math.max(0.15, Math.min(0.95, foc / (foc + this.getEffectiveResist(target)) + 0.25)) : 1;
       if (Math.random() > chance) { this.floatText(target, 'DITAHAN!', '#94a3b8'); return false; }
     }
     const existing = target.statuses.find(s => s.key === key);

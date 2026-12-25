@@ -3,7 +3,7 @@
   const B = Battle;
   const CHAMP = window.CHAMP ||= { ult: 1, teams: ['gatotkaca fujin chronos babayaga anansi', 'atlas hades heracles oberon baldur', 'ymir susanoo camazotz jormungandr morrigan'] };
   // Pengali HP & damage musuh per mode, hasil kalibrasi simulasi
-  const MULT = window.MULT ||= { easy: .99, medium: 1.07, hard: 1.05, expert: 1.04, champion: 1.02 };
+  const MULT = window.MULT ||= { easy: .955, medium: 1.04, hard: 1.03, expert: 1.07, champion: 1.045 };
   const EXPERT = ['atlas hades heracles oberon baldur', 'ymir susanoo camazotz jormungandr morrigan', 'kumbakarna nyx agni wukong asclepius'];
   const wrap = (o, n, f) => { const old = o[n]; o[n] = function (...a) { return f.call(this, old.bind(this), ...a); }; };
   const pct = m => Math.round(Math.abs(m - 1) * 100);
@@ -70,8 +70,8 @@
       <div class="hsi-row"><span class="hsi-label">HP</span><span class="hsi-val">${Math.max(0, Math.round(u.hp))}/${u.maxHp}</span></div>
       <div class="hsi-row"><span class="hsi-label">Barrier</span><span class="hsi-val">${Math.round(u.barrier || 0)}</span></div>
       ${row('Max HP', h.hp, u.maxHp)}${row('Damage', h.dmg, B.getEffectiveDamage(u))}${row('Armor', h.armor, B.getEffectiveArmor(u))}${row('Speed', h.speed, B.getEffectiveSpeed(u))}
-      ${row('Focus', h.focus, u.focus * (has('offense_up') ? 1.5 : 1))}${row('Resist', h.res, u.res)}
-      ${row('Crit', 10, Math.min(100, 10 + (u.prdMisses || 0) * 4 + p[0] + (mor ? 10 : 0)), '%')}${row('Crit DMG', 150, 150 + p[1] + (mor ? 15 : 0) - (art ? 25 : 0), '%')}
+      ${row('Focus', h.focus, u.focus * (has('offense_up') ? 1.5 : 1))}${row('Resist', h.res, B.getEffectiveResist(u))}
+      ${row('Crit', 10, Math.min(100, 10 + (h.critBonus || 0) * 100 + (u.prdMisses || 0) * 4 + p[0] + (mor ? 10 : 0)), '%')}${row('Crit DMG', 150, 150 + p[1] + (mor ? 15 : 0) - (art ? 25 : 0), '%')}
       <div class="hsi-section-title">Efek aktif</div>${u.statuses.map(s => `<div style="font-size:11px">${StatusArt.ICONS[s.key] || '•'} ${STATUS_DEFS[s.key].name}${s.stacks > 1 ? ' x' + s.stacks : ''} (${s.duration > 20 ? '∞' : s.duration})</div>`).join('') || '<div style="font-size:11px;color:#94a3b8">Tidak ada</div>'}`;
     if (box.dataset.h !== html) box.innerHTML = box.dataset.h = html;
   }
@@ -146,7 +146,7 @@
       + sec('Batas pertarungan', [`20 ronde atau ${LIMIT / 60} menit (Expert 8, Champion 10), mana yang lebih dulu. Pemenang: hero hidup terbanyak, lalu total HP.`, `Auto Battle aktif setelah ${IDLE / 60} menit tanpa sentuhan.`])
       + sec('Tingkat kesulitan (HP & damage musuh)', Object.keys(MULT).map(d => `<strong>${d.toUpperCase()}:</strong> ${bonus(d)}${d === 'champion' ? `, +${CHAMP.ult} energi Ultimate di awal` : ''}`));
     if (tab === 'formulas') box.innerHTML = sec('Damage', ['Blind atau Evade membuat serangan meleset, kecuali penyerang punya Precision.', 'Crit: dasar 10% (naik 4% tiap gagal crit), damage 150%.', 'Armor mengurangi damage sebesar Armor / (Armor + 650). Piercing mengabaikannya.', 'Barrier habis dulu sebelum HP. Maksimal 50% Max HP.'])
-      + sec('Debuff', ['Deflect menahan 70% (50% jika penyerang punya Precision).', 'Tanpa Deflect: peluang = Focus / (Focus + Resist) + 25%, antara 15% dan 95%. Precision: 95%.'])
+      + sec('Debuff', ['Deflect menahan 70% (50% jika penyerang punya Precision, yang juga menambah Focus 60%).', 'Tanpa Deflect: peluang = Focus / (Focus + Resist) + 25%, antara 15% dan 95%. Defense Up/Down ikut mengubah Resist.'])
       + `<div class="guide-section"><h3>Besar efek status saat ini</h3>${[['getEffectiveDamage', 'offense_up'], ['getEffectiveDamage', 'offense_down'], ['getEffectiveArmor', 'defense_up'], ['getEffectiveArmor', 'defense_down'], ['getEffectiveSpeed', 'speed_up'], ['getEffectiveSpeed', 'slow']].map(x => effect(...x)).join('')}</div>`;
   });
 
