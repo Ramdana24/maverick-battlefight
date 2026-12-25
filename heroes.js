@@ -478,3 +478,20 @@ const HERO_DATABASE = [
     }
   }
 ];
+
+/* ===== BALANCE v3.0 ===== */
+(() => {
+  const H = Object.values(HERO_DATABASE), get = id => H.find(h => h.id === id);
+  H.forEach(h => { if (h.role !== 'Tanker') h.hp = Math.round(h.hp * 1.1); });
+  const txt = (id, k, ...pairs) => pairs.forEach(([a, b]) => get(id).skills[k].desc = get(id).skills[k].desc.replace(a, b));
+  get('harpocrates').specCost = 3; get('harpocrates').ultCost = 5; get('asclepius').ultCost = 5; get('fafnir').specCost = 3;
+  txt('cuchulainn', 'ultimate', ['40%', '30%'], ['250%', '400%']);
+  txt('loki', 'basic', ['180%', '220%']);
+  txt('ymir', 'special', ['25%', '30%'], ['15%', '20%']);
+  txt('oberon', 'passive', ['+15% Evade', 'Saat muncul dapat 1 Evade. +15% Evade']);
+  txt('fujin', 'ultimate', ['100%', '75%']); txt('fujin', 'special', ['300%', '220%']);
+  txt('hades', 'special', ['350%', '280%']);
+  txt('chronos', 'passive', ['bantu serang', '60% peluang bantu serang']);
+  STATUS_DEFS.precision.desc = 'Debuff 95% masuk (kecuali target punya Deflect atau Immunity) dan serangan tidak bisa dielak.';
+  STATUS_DEFS.deflect.desc = 'Menahan debuff: 70% gagal masuk, atau 50% jika penyerang punya Precision. Berkurang 1 tiap dipakai.';
+})();

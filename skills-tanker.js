@@ -130,14 +130,14 @@
       basic: (a, t, hit) => { hit(t, 300); a.stolen ||= 0; a.base ||= a.maxHp; a.stolen += take(a, t, Math.min(t.maxHp * .05, a.base * .25 - a.stolen)); },
       special: async (a, t, hit) => {
         t.barrier = Math.round(t.barrier * .5); strip(t, 2); hit(t, 200);
-        for (const x of B.getAllies(a).filter(x => x !== a && !has(x, 'stun')).sort(() => Math.random() - .5).slice(0, 2)) if (t.alive) await B.performSkill(x, 'basic', t);
+        for (const x of B.getAllies(a).filter(x => x !== a && !has(x, 'stun')).sort(() => Math.random() - .5).slice(0, 2)) if (t.alive) window.strike(x, t);
         give(a, [['deflect', 3], ['regeneration', 3]], 3);
       },
       ultimate: (a, t, hit) => { t.barrier = 0; hit(t, 400, { piercing: has(t, 'taunt'), bonusCrit: 1 }); give(a, [['insurance']], 3); }
     },
     ymir: {
       basic: (a, t, hit) => { if (t.barrier) { B.addBarrier(a, t.barrier); t.barrier = 0; } hit(t, 350); },
-      special: a => { give(a, [['taunt'], ['defense_up'], ['immunity'], ['safeguard']], 2); restore(a, a.maxHp * .25); B.getAllies(a).filter(x => x !== a).forEach(x => restore(x, x.maxHp * .15)); },
+      special: a => { give(a, [['taunt'], ['defense_up'], ['immunity'], ['safeguard']], 2); restore(a, a.maxHp * .3); B.getAllies(a).filter(x => x !== a).forEach(x => restore(x, x.maxHp * .2)); },
       ultimate: (a, t, hit) => { hit(t, 600); ['stun', 'trauma', 'defense_down'].forEach(k => curse(a, t, k, 2)); }
     },
     ares: {
@@ -157,6 +157,7 @@
     }
   };
 
+  Object.assign(window.SKILLS ||= {}, SK);
   wrap('performSkill', async (o, a, key, t) => {
     const run = SK[a.hero.id]?.[key];
     if (!run) return o(a, key, t);

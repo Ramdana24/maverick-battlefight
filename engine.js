@@ -675,15 +675,19 @@ const Battle = {
       if (key === 'ability_block' && target.hero.id === 'harpocrates' && target.hp / target.maxHp > 0.5 && !this.hasStatus(target, 'silent')) return false;
       if (key === 'stun' && (target.hero.id === 'ymir' || target.hero.id === 'asclepius') && !this.hasStatus(target, 'silent')) { this.addStatus(target, 'slow', 2); return false; }
       if (target.hero.id === 'hanxinye' && target.hp / target.maxHp > 0.75 && !this.hasStatus(target, 'silent') && Math.random() < 0.5) return false;
+      // v3.0: Precision vs Deflect, lalu Focus vs Resistance
       const hasPrec = source && this.hasStatus(source, 'precision');
-      if (!hasPrec && this.hasStatus(target, 'deflect')) {
+      const hasDefl = this.hasStatus(target, 'deflect');
+      if (hasDefl) {
         this.consumeStack(target, 'deflect', 1);
-        if (Math.random() < 0.60) {
+        if (Math.random() > (hasPrec ? 0.5 : 0.3)) {
           if (window.playDeflectShieldAnim) window.playDeflectShieldAnim(target);
+          this.floatText(target, 'DEFLECT!', '#7dd3fc');
           return false;
         }
       }
-      if (!hasPrec && source && Math.random() > Math.max(0.15, Math.min(0.95, source.focus / (source.focus + target.res) + 0.35))) return false;
+      const chance = hasPrec && !hasDefl ? 0.95 : source ? Math.max(0.15, Math.min(0.95, source.focus / (source.focus + target.res) + 0.25)) : 1;
+      if (Math.random() > chance) { this.floatText(target, 'DITAHAN!', '#94a3b8'); return false; }
     }
     const existing = target.statuses.find(s => s.key === key);
     if (existing) {
@@ -818,6 +822,8 @@ const Battle = {
 
   async startUnitTurn(unit) {
     this.activeUnit = unit;
+    // v3.0: unit yang gugur oleh pasif di awal giliran dilewati (mencegah game macet)
+    if (!unit.alive) { unit.speedBar = 0; this.tickUnitStatuses(unit); this.renderBoard(); await this.wait(200); return this.nextTick(); }
     unit.speedBar = Math.max(0, unit.speedBar - 100);
     const currentRound = Math.floor(this.globalActionCount / 10) + 1;
     const cycleStep = this.globalActionCount % 10;
