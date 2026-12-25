@@ -109,12 +109,7 @@
   }, 250);
 
   /* ---------- Menu Patch ---------- */
-  const LOG = [
-    ['4.1', ['Mode Easy dan Champion.', 'Statistik hero real-time dengan selisih + / -.', 'Batas 6 menit per pertarungan dengan hitung mundur.', 'Auto Battle aktif setelah 3 menit diam, dan mati lagi di laga baru.', 'Menu Patch.', 'Musik baru untuk menu, pilih hero, dan pertarungan.', 'Tingkat kesulitan dikalibrasi ulang: Easy sampai Champion.', 'AI Sulit ke atas memilih target, tidak lagi acak.', 'Perbaikan: Max HP curian tidak lagi ter-reset.']],
-    ['4.0', ['Challenge baru, tim Expert baru, perkiraan damage, titik energi, statistik hero.']],
-    ['3.1', ['Keseimbangan: HP semua hero +100%, armor Support +30%, penyesuaian energi.']],
-    ['3.0', ['Precision vs Deflect, Focus vs Resistance.']]
-  ];
+  const LOG = window.PATCHES;
   $('#screen-guide').insertAdjacentHTML('afterend', `<section id="screen-patch" class="screen"><div class="panel-header"><button class="btn-back" onclick="UI.showScreen('screen-main')">⬅ Kembali ke Layar Utama</button><h2>CATATAN PATCH</h2><div class="spacer"></div></div>
     <div style="max-width:700px;margin:auto;padding:16px;line-height:1.7">${LOG.map(([v, l]) => `<h3>Versi ${v}</h3><ul style="margin:6px 0 18px 20px">${l.map(x => `<li>${x}</li>`).join('')}</ul>`).join('')}</div></section>`);
   $('#screen-main button[onclick="UI.openGuide()"]').insertAdjacentHTML('afterend', `<button class="btn-secondary" onclick="UI.showScreen('screen-patch')">🛠️ PATCH</button>`);
@@ -128,4 +123,35 @@
     #screen-draft .hero-pick-card .hero-face svg.hero-sprite-25d{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:6px}
     @media (orientation:landscape) and (max-height:520px){.easy-tip{font-size:9px}#screen-battle .v4-est{display:none}}
   </style>`);
+
+  /* ---------- Versi & Panduan otomatis ---------- */
+  const VER = LOG[0][0];
+  document.title = `Maverick Battlefight v${VER} — By Ramdana Damarjati`;
+  $('.version-badge').textContent = `VERSION ${VER} • 5V5 TACTICAL TURN-BASED`;
+  $('#screen-guide h2').textContent = `PANDUAN MAVERICK BATTLEFIGHT v${VER}`;
+  const rosterTab = $('.tab-btn[onclick*="roster"]');
+  if (rosterTab) rosterTab.textContent = `4. Direktori ${HERO_DATABASE.length} Karakter`;
+  /* Persentase efek diukur dari fungsi engine yang sedang berlaku */
+  const effect = (fn, key) => {
+    const u = st => ({ side: '-', hero: { id: '' }, baseDmg: 1000, baseArmor: 1000, baseSpeed: 1000, maxHp: 1, hp: 1, statuses: st });
+    const d = Math.round((B[fn](u([{ key, duration: 1 }])) / B[fn](u([])) - 1) * 100);
+    return `<p>• <strong>${STATUS_DEFS[key].name}:</strong> ${d > 0 ? '+' : ''}${d}%</p>`;
+  };
+  const sec = (title, lines) => `<div class="guide-section"><h3>${title}</h3>${lines.map(x => `<p>• ${x}</p>`).join('')}</div>`;
+  wrap(UI, 'switchGuideTab', (o, tab, btn) => {
+    o(tab, btn);
+    const box = document.getElementById('guide-content');
+    if (tab === 'basics') box.innerHTML = sec('Tim & giliran', ['5 hero per tim, maksimal 2 per role. Tiga di depan, dua di belakang.', 'Semua hero hidup mendapat +1 energi Special dan Ultimate tiap 10 giliran.', 'Serangan tambahan (Counter, Assist, Pasif) tidak memicu reaksi berantai.'])
+      + sec('Batas pertarungan', [`20 ronde atau ${LIMIT / 60} menit, mana yang lebih dulu. Pemenang: hero hidup terbanyak, lalu total HP.`, `Auto Battle aktif setelah ${IDLE / 60} menit tanpa sentuhan.`])
+      + sec('Tingkat kesulitan (HP & damage musuh)', Object.keys(MULT).map(d => `<strong>${d.toUpperCase()}:</strong> ${bonus(d)}${d === 'champion' ? `, +${CHAMP.ult} energi Ultimate di awal` : ''}`));
+    if (tab === 'formulas') box.innerHTML = sec('Damage', ['Blind atau Evade membuat serangan meleset, kecuali penyerang punya Precision.', 'Crit: dasar 10% (naik 4% tiap gagal crit), damage 150%.', 'Armor mengurangi damage sebesar Armor / (Armor + 650). Piercing mengabaikannya.', 'Barrier habis dulu sebelum HP. Maksimal 50% Max HP.'])
+      + sec('Debuff', ['Deflect menahan 70% (50% jika penyerang punya Precision).', 'Tanpa Deflect: peluang = Focus / (Focus + Resist) + 25%, antara 15% dan 95%. Precision: 95%.'])
+      + `<div class="guide-section"><h3>Besar efek status saat ini</h3>${[['getEffectiveDamage', 'offense_up'], ['getEffectiveDamage', 'offense_down'], ['getEffectiveArmor', 'defense_up'], ['getEffectiveArmor', 'defense_down'], ['getEffectiveSpeed', 'speed_up'], ['getEffectiveSpeed', 'slow']].map(x => effect(...x)).join('')}</div>`;
+  });
+
+  /* Detail hero di layar pilih: energi ikut data */
+  wrap(Draft, 'showStandingPreview', (o, h) => {
+    o(h);
+    document.querySelector('#hero-standing-showcase .hero-crit-spd-box')?.insertAdjacentHTML('beforeend', `<br><b>Energi Special:</b> ${h.specStart}/${h.specCost} &bull; <b>Ultimate:</b> ${h.ultStart}/${h.ultCost} (awal/biaya)`);
+  });
 })();

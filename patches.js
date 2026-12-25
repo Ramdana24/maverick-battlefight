@@ -1,0 +1,8 @@
+/* Riwayat patch. Untuk patch baru: tambahkan satu baris di PALING ATAS. Nomor versi di layar utama, menu Patch, dan Panduan ikut otomatis. */
+window.PATCHES = [
+  ['4.2', ['Panduan mengambil statistik, skill, status, dan angka aturan langsung dari data game.', 'Detail hero di layar pilih menampilkan energi Special dan Ultimate.', 'Musik baru untuk menu, pilih hero, dan pertarungan.', 'Kartu hero di layar pilih hero dirapikan.', 'Perbaikan bar HP dan petunjuk Easy di layar HP.']],
+  ['4.1', ['Mode Easy dan Champion.', 'Statistik hero real-time dengan selisih + / -.', 'Batas 6 menit per pertarungan dengan hitung mundur.', 'Auto Battle aktif setelah 3 menit diam, dan mati lagi di laga baru.', 'Menu Patch.', 'Tingkat kesulitan dikalibrasi ulang: Easy sampai Champion.', 'AI Sulit ke atas memilih target, tidak lagi acak.', 'Perbaikan: Max HP curian tidak lagi ter-reset.']],
+  ['4.0', ['Challenge baru, tim Expert baru, perkiraan damage, titik energi, statistik hero.']],
+  ['3.1', ['Keseimbangan: HP semua hero +100%, armor Support +30%, penyesuaian energi.']],
+  ['3.0', ['Precision vs Deflect, Focus vs Resistance.']]
+];
