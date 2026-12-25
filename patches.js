@@ -1,5 +1,6 @@
 /* Riwayat patch. Untuk patch baru: tambahkan satu baris di PALING ATAS. Nomor versi di layar utama, menu Patch, dan Panduan ikut otomatis. */
 window.PATCHES = [
+  ['5.0', ['Tanker +5% Max HP, Support -10% Max HP.', 'Mekanik baru Tag Tim: 2 Tanker +10% Max HP, 2 Controller +10% Focus, 2 Striker +10% Damage, 2 Support +10% Speed (kedua tim).']],
   ['4.5', ['Statistik di pilih hero dan tabel Panduan diambil dari data yang sama dengan arena.', 'Angka efek Offense, Defense, dan Speed pada penjelasan mengikuti engine.']],
   ['4.4', ['Tampilan info hero baru: stat, gambar satu hero, skill, dan penjelasan efek.', 'Di HP, ketuk hero untuk melihat HP, Barrier, dan efeknya di kiri bawah.', 'Jeda sebelum giliran pertama.', 'Perbaikan tombol skill terpotong di HP.', 'Ikon kepala hero dirapikan, kartu arena tidak terpotong, panel info target baru.']],
   ['4.3', ['Layar pilih hero baru dengan filter, tukar posisi, serta simpan dan muat tim.', 'Ikon kepala hero di arena, antrean, dan panel statistik.', 'Batas waktu Expert 8 menit dan Champion 10 menit.', 'HP Tanker -15% dan Support +10%.', 'Perbaikan tampilan HP.']],

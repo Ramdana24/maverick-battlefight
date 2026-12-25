@@ -31,7 +31,7 @@
       `<div class="c5 ${Draft.slots.some(s => s?.id === h.id) ? 'in' : ''}" data-h="${h.id}">${head(h)}<span>${h.name}</span></div>`).join('');
     const slot = i => { const h = Draft.slots[i]; return `<div class="s5 ${picked === i ? 'sel' : ''}" data-s="${i}">${h ? `${head(h)}<span>${h.name}</span><button data-x="${i}">✕</button>` : `<i>${i < 3 ? 'Depan' : 'Belakang'}</i>`}</div>`; };
     $('#d5r').innerHTML = `<b>TEAM ROSTER</b><div class="row5">${[0, 1, 2].map(slot).join('')}</div><div class="row5 back">${[3, 4].map(slot).join('')}</div>
-      <small>Ketuk dua slot untuk bertukar posisi.</small><div class="save5">${[0, 1, 2].map(n => `<div><span>Tim ${n + 1}: ${saved[n] ? saved[n].filter(Boolean).map(id => hero(id)?.name).join(', ') : 'kosong'}</span>
+      <div style="font-size:11px;font-weight:800;color:#4ade80">${Object.entries(window.TAGS || {}).filter(([r]) => counts[r] > 1).map(([r, [t]]) => `🔗 2 ${r}: ${t}`).join(' • ') || '<span style="color:#94a3b8">Tag Tim: pilih 2 hero satu role untuk bonus</span>'}</div><small>Ketuk dua slot untuk bertukar posisi.</small><div class="save5">${[0, 1, 2].map(n => `<div><span>Tim ${n + 1}: ${saved[n] ? saved[n].filter(Boolean).map(id => hero(id)?.name).join(', ') : 'kosong'}</span>
       <button data-save="${n}">Simpan</button><button data-load="${n}" ${saved[n] ? '' : 'disabled'}>Muat</button></div>`).join('')}</div>`;
   }
   /* Gambar satu hero saja: svg dalam memotong lembar roster */
@@ -227,5 +227,12 @@
     const d = Math.round((Battle[fn](u([{ key, duration: 1 }])) / Battle[fn](u([])) - 1) * 100);
     STATUS_DEFS[key].desc = `${label} ${d > 0 ? '+' : ''}${d}%${key === 'offense_up' ? ' dan Focus +50%' : ''}.`;
   });
+  /* v5.0: Tag Tim di Panduan */
+  const guide = UI.switchGuideTab;
+  UI.switchGuideTab = function (tab, btn) {
+    guide.call(this, tab, btn);
+    if (tab === 'basics' || tab === 'pemula') document.getElementById('guide-content').insertAdjacentHTML('afterbegin',
+      `<div class="guide-section"><h3>🔗 Tag Tim</h3>${Object.entries(window.TAGS || {}).map(([r, [t]]) => `<p>• <b>2 ${r}:</b> kedua ${r} mendapat ${t}.</p>`).join('')}<p>Berlaku untuk tim kita dan musuh. Statistik di pilih hero belum termasuk bonus ini.</p></div>`);
+  };
   Draft.render();
 })();

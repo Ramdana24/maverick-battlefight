@@ -21,3 +21,24 @@
 
 /* v4.3: HP Tanker -15%, Support +10% */
 HERO_DATABASE.forEach(h => { if (h.role === 'Tanker') h.hp = Math.round(h.hp * 0.85); if (h.role === 'Support') h.hp = Math.round(h.hp * 1.1); });
+
+/* v5.0: Tanker +5% HP, Support -10% HP */
+HERO_DATABASE.forEach(h => { if (h.role === 'Tanker') h.hp = Math.round(h.hp * 1.05); if (h.role === 'Support') h.hp = Math.round(h.hp * 0.9); });
+
+/* v5.0: Tag Tim. Dua hero satu role = keduanya dapat bonus (berlaku untuk kedua tim) */
+window.TAGS = {
+  Tanker: ['+10% Max HP', u => { u.maxHp = u.hp = Math.round(u.maxHp * 1.1); }],
+  Controller: ['+10% Focus', u => { u.focus = Math.round(u.focus * 1.1); }],
+  Striker: ['+10% Damage', u => { u.baseDmg = Math.round(u.baseDmg * 1.1); }],
+  Support: ['+10% Speed', u => { u.baseSpeed = Math.round(u.baseSpeed * 1.1); }]
+};
+(() => {
+  const spawn = Battle.triggerOnSpawnPassives;
+  Battle.triggerOnSpawnPassives = function (...a) {
+    ['player', 'enemy'].forEach(side => Object.entries(TAGS).forEach(([role, [, apply]]) => {
+      const pair = this.units.filter(u => u.side === side && !u.isImpostor && u.hero.role === role);
+      if (pair.length > 1) pair.forEach(apply);
+    }));
+    return spawn.apply(this, a);
+  };
+})();
