@@ -95,7 +95,7 @@
     o(tab, btn);
     if (tab !== 'pemula' && tab !== 'roster') return;
     const html = ['Tanker', 'Striker', 'Controller', 'Support'].map(role => `<h3>Statistik ${role}</h3><div class="v4-stats"><table><tr>${['Hero', 'HP', 'DMG', 'Armor', 'Speed', 'Focus', 'Res', 'Crit', 'Special (awal/cost)', 'Ultimate (awal/cost)'].map(x => `<th>${x}</th>`).join('')}</tr>${HERO_DATABASE.filter(h => h.role === role).map(h =>
-      `<tr>${[h.name, h.hp, h.dmg, h.armor, h.speed, h.focus, h.res, '10% / 150%', `${h.specStart}/${h.specCost}`, `${h.ultStart}/${h.ultCost}`].map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
+      `<tr>${(u => [h.name, u.maxHp, u.baseDmg, u.baseArmor, u.baseSpeed, u.focus, u.res, '10% / 150%', `${u.specEnergy}/${h.specCost}`, `${u.ultEnergy}/${h.ultCost}`])(B.createUnitInstance(h, 'player', 0)).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
     document.getElementById('guide-content').insertAdjacentHTML('afterbegin', html);
   });
 })();

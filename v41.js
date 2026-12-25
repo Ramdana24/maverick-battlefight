@@ -78,6 +78,7 @@
 
   /* ---------- Timer 6 menit & diam 3 menit ---------- */
   const LIMIT = 360, IDLE = 180;
+  const limit = () => ({ expert: 480, champion: 600 }[Game.difficulty] || LIMIT);
   let left = LIMIT, idle = 0, last = Date.now(), expired = false;
   const autoBtn = () => [...document.querySelectorAll('.battle-right-controls button')].find(b => /Auto/.test(b.textContent));
   const clock = document.createElement('span');
@@ -85,11 +86,11 @@
   $('.battle-center-info').appendChild(clock);
   const show = () => { const s = Math.ceil(Math.max(0, left)); clock.textContent = `⏱ ${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; clock.style.cssText = `font-weight:900;margin-left:8px;color:${s <= 60 ? '#f87171' : '#fde047'}`; };
   wrap(B, 'start', (o, ...a) => {
-    left = LIMIT; idle = 0; expired = false; sel = null; last = Date.now();
+    left = limit(); idle = 0; expired = false; sel = null; last = Date.now();
     const b = autoBtn(); if (b?.classList.contains('px-on')) b.click(); // auto tidak terbawa dari laga sebelumnya
     show(); return o(...a);
   });
-  wrap(B, 'finishMatch', (o, title, desc) => o(expired ? title.replace('BATAS 20 RONDE', 'WAKTU HABIS') : title, expired && desc ? `Waktu 6 menit habis. ${desc.replace('Batas 20 Ronde tercapai! ', '')}` : desc));
+  wrap(B, 'finishMatch', (o, title, desc) => o(expired ? title.replace('BATAS 20 RONDE', 'WAKTU HABIS') : title, expired && desc ? `Waktu ${limit() / 60} menit habis. ${desc.replace('Batas 20 Ronde tercapai! ', '')}` : desc));
   ['pointerdown', 'keydown'].forEach(n => document.addEventListener(n, () => idle = 0, true));
   setInterval(() => {
     const now = Date.now(), dt = (now - last) / 1000; last = now;
@@ -142,7 +143,7 @@
     o(tab, btn);
     const box = document.getElementById('guide-content');
     if (tab === 'basics') box.innerHTML = sec('Tim & giliran', ['5 hero per tim, maksimal 2 per role. Tiga di depan, dua di belakang.', 'Semua hero hidup mendapat +1 energi Special dan Ultimate tiap 10 giliran.', 'Serangan tambahan (Counter, Assist, Pasif) tidak memicu reaksi berantai.'])
-      + sec('Batas pertarungan', [`20 ronde atau ${LIMIT / 60} menit, mana yang lebih dulu. Pemenang: hero hidup terbanyak, lalu total HP.`, `Auto Battle aktif setelah ${IDLE / 60} menit tanpa sentuhan.`])
+      + sec('Batas pertarungan', [`20 ronde atau ${LIMIT / 60} menit (Expert 8, Champion 10), mana yang lebih dulu. Pemenang: hero hidup terbanyak, lalu total HP.`, `Auto Battle aktif setelah ${IDLE / 60} menit tanpa sentuhan.`])
       + sec('Tingkat kesulitan (HP & damage musuh)', Object.keys(MULT).map(d => `<strong>${d.toUpperCase()}:</strong> ${bonus(d)}${d === 'champion' ? `, +${CHAMP.ult} energi Ultimate di awal` : ''}`));
     if (tab === 'formulas') box.innerHTML = sec('Damage', ['Blind atau Evade membuat serangan meleset, kecuali penyerang punya Precision.', 'Crit: dasar 10% (naik 4% tiap gagal crit), damage 150%.', 'Armor mengurangi damage sebesar Armor / (Armor + 650). Piercing mengabaikannya.', 'Barrier habis dulu sebelum HP. Maksimal 50% Max HP.'])
       + sec('Debuff', ['Deflect menahan 70% (50% jika penyerang punya Precision).', 'Tanpa Deflect: peluang = Focus / (Focus + Resist) + 25%, antara 15% dan 95%. Precision: 95%.'])

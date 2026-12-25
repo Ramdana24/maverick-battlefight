@@ -18,3 +18,6 @@
   get('skadi').armor = 350;
   get('skadi').skills.passive.desc = 'Tiap musuh gugur, beri +1 energi Special & +1 energi Ultimate ke diri atau 1 sekutu acak. Saat HP <50% pertama kali salin buff sekutu acak, dapat Barrier 20% Max HP & 2 Regeneration (2 giliran).';
 })();
+
+/* v4.3: HP Tanker -15%, Support +10% */
+HERO_DATABASE.forEach(h => { if (h.role === 'Tanker') h.hp = Math.round(h.hp * 0.85); if (h.role === 'Support') h.hp = Math.round(h.hp * 1.1); });
