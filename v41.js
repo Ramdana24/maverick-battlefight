@@ -78,13 +78,13 @@
 
   /* ---------- Timer 6 menit & diam 3 menit ---------- */
   const LIMIT = 360, IDLE = 180;
-  const limit = () => ({ expert: 480, champion: 600 }[Game.difficulty] || LIMIT);
+  const limit = () => (Game.difficulty === 'versus' && window.VSTIME) || ({ expert: 480, champion: 600 }[Game.difficulty] || LIMIT);
   let left = LIMIT, idle = 0, last = Date.now(), expired = false;
   const autoBtn = () => [...document.querySelectorAll('.battle-right-controls button')].find(b => /Auto/.test(b.textContent));
   const clock = document.createElement('span');
   clock.id = 'match-clock';
   $('.battle-center-info').appendChild(clock);
-  const show = () => { const s = Math.ceil(Math.max(0, left)); clock.textContent = `⏱ ${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`; clock.style.cssText = `font-weight:900;margin-left:8px;color:${s <= 60 ? '#f87171' : '#fde047'}`; };
+  const show = () => { const s = Math.ceil(Math.max(0, left)); clock.textContent = isFinite(s) ? `⏱ ${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` : '⏱ ∞'; clock.style.cssText = `font-weight:900;margin-left:8px;color:${s <= 60 ? '#f87171' : '#fde047'}`; };
   wrap(B, 'start', (o, ...a) => {
     left = limit(); idle = 0; expired = false; sel = null; last = Date.now();
     const b = autoBtn(); if (b?.classList.contains('px-on')) b.click(); // auto tidak terbawa dari laga sebelumnya
@@ -97,15 +97,15 @@
     if (!$('#screen-battle')?.classList.contains('active')) return;
     panel();
     if (B.isOver || !document.getElementById('modal-overlay').classList.contains('hidden')) return;
-    left -= dt; idle += dt; show();
+    left -= Game.difficulty === 'adventure' ? 0 : dt; idle += dt; show(); clock.hidden = Game.difficulty === 'adventure';
     const b = autoBtn();
-    if (idle >= IDLE && b && !b.classList.contains('px-on')) { b.click(); B.log('🤖 3 menit tanpa sentuhan: Auto Battle aktif.', true); }
-    if (!B.isBusy && B.activeUnit?.side === 'player' && !B.getEnemies(B.activeUnit).length) { B.isBusy = true; B.nextTick(); } // cegah macet
+    if (idle >= IDLE && Game.difficulty !== 'versus' && b && !b.classList.contains('px-on')) { b.click(); B.log('🤖 3 menit tanpa sentuhan: Auto Battle aktif.', true); }
+    if (!B.isBusy && (B.activeUnit?.side === 'player' || Game.difficulty === 'versus') && !B.getEnemies(B.activeUnit).length) { B.isBusy = true; B.nextTick(); } // cegah macet
     if (left <= 0) {
       expired = true;
       B.globalActionCount = Math.max(200, B.globalActionCount);
       // Kalau sedang menunggu pemain, langsung nilai; kalau sedang animasi, dinilai setelah aksi selesai
-      if (!B.isBusy && B.activeUnit?.side === 'player') { B.isBusy = true; B.nextTick(); }
+      if (!B.isBusy && (B.activeUnit?.side === 'player' || Game.difficulty === 'versus')) { B.isBusy = true; B.nextTick(); }
     }
   }, 250);
 
@@ -144,7 +144,7 @@
     const box = document.getElementById('guide-content');
     if (tab === 'basics') box.innerHTML = sec('Tim & giliran', ['5 hero per tim, maksimal 2 per role. Tiga di depan, dua di belakang.', 'Semua hero hidup mendapat +1 energi Special dan Ultimate tiap 10 giliran.', 'Serangan tambahan (Counter, Assist, Pasif) tidak memicu reaksi berantai.'])
       + sec('Batas pertarungan', [`20 ronde atau ${LIMIT / 60} menit (Expert 8, Champion 10), mana yang lebih dulu. Pemenang: hero hidup terbanyak, lalu total HP.`, `Auto Battle aktif setelah ${IDLE / 60} menit tanpa sentuhan.`])
-      + sec('Tingkat kesulitan (HP & damage musuh)', Object.keys(MULT).map(d => `<strong>${d.toUpperCase()}:</strong> ${bonus(d)}${d === 'champion' ? `, +${CHAMP.ult} energi Ultimate di awal` : ''}`));
+      + sec('Tingkat kesulitan (HP & damage musuh)', Object.keys(MULT).filter(d => d !== 'challenge' && d !== 'adventure' && d !== 'versus').map(d => `<strong>${d.toUpperCase()}:</strong> ${bonus(d)}${d === 'champion' ? `, +${CHAMP.ult} energi Ultimate di awal` : ''}`));
     if (tab === 'formulas') box.innerHTML = sec('Damage', ['Blind atau Evade membuat serangan meleset, kecuali penyerang punya Precision.', 'Crit: dasar 10% (naik 4% tiap gagal crit), damage 150%.', 'Armor mengurangi damage sebesar Armor / (Armor + 650). Piercing mengabaikannya.', 'Barrier habis dulu sebelum HP. Maksimal 50% Max HP.'])
       + sec('Debuff', ['Deflect menahan 70% (50% jika penyerang punya Precision, yang juga menambah Focus 60%).', 'Tanpa Deflect: peluang = Focus / (Focus + Resist) + 25%, antara 15% dan 95%. Defense Up/Down ikut mengubah Resist.'])
       + `<div class="guide-section"><h3>Besar efek status saat ini</h3>${[['getEffectiveDamage', 'offense_up'], ['getEffectiveDamage', 'offense_down'], ['getEffectiveArmor', 'defense_up'], ['getEffectiveArmor', 'defense_down'], ['getEffectiveSpeed', 'speed_up'], ['getEffectiveSpeed', 'slow']].map(x => effect(...x)).join('')}</div>`;

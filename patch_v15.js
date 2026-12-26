@@ -67,31 +67,31 @@ const SkillTextFormat = (() => {
   Battle.recalculateSupportAuras = function () {
     this.units.forEach(u => {
       if (!u.alive) return;
-      // Anansi: +20% Bonus Max HP ke seluruh sekutu
+      // Anansi: +8% Bonus Max HP ke seluruh sekutu
       if (u._baseMaxHp == null) u._baseMaxHp = u.maxHp;
       // v4.1: hanya tambah/cabut bonus aura, supaya Max HP curian tidak ter-reset
       const aura = hasAliveHero(u.side, 'anansi');
       if (aura !== !!u._aura) {
         const ratio = u.hp / Math.max(1, u.maxHp);
-        const bonus = aura ? Math.round(u.maxHp * 0.20) : -u._aura;
+        const bonus = aura ? Math.round(u.maxHp * 0.08) : -u._aura;
         u._aura = aura ? bonus : 0;
         u.maxHp = Math.max(1, u.maxHp + bonus);
         u.hp = Math.max(1, Math.min(u.maxHp, Math.round(u.maxHp * ratio)));
       }
-      // Skadi: Mengurangi total Barrier musuh sebesar 35%
+      // Skadi: Mengurangi total Barrier musuh sebesar 25%
       const enemySide = u.side === 'player' ? 'enemy' : 'player';
       if (hasAliveHero(enemySide, 'skadi')) {
-        u.barrier = Math.min(u.barrier, Math.round(u.maxHp * 0.50 * 0.65));
+        u.barrier = Math.min(u.barrier, Math.round(u.maxHp * 0.50 * 0.75));
       }
     });
   };
 
-  // Baldur: +25% Base Armor ke seluruh sekutu
+  // Baldur: +12% Base Armor ke seluruh sekutu
   const origArmor = Battle.getEffectiveArmor.bind(Battle);
   Battle.getEffectiveArmor = function (u) {
     let arm = origArmor(u);
     if (hasAliveHero(u.side, 'baldur')) {
-      arm += Math.round(u.baseArmor * 0.25);
+      arm += Math.round(u.baseArmor * 0.12);
     }
     return arm;
   };
@@ -100,7 +100,7 @@ const SkillTextFormat = (() => {
   const origAddBarrier = Battle.addBarrier.bind(Battle);
   Battle.addBarrier = function (u, amount) {
     const enemySide = u.side === 'player' ? 'enemy' : 'player';
-    const scaled = hasAliveHero(enemySide, 'skadi') ? Math.round(amount * 0.65) : amount;
+    const scaled = hasAliveHero(enemySide, 'skadi') ? Math.round(amount * 0.75) : amount;
     return origAddBarrier(u, scaled);
   };
 
@@ -109,8 +109,8 @@ const SkillTextFormat = (() => {
   Battle.dealDamage = function (attacker, target, multPct, opts = {}) {
     const nextOpts = { ...opts };
     if (attacker && hasAliveHero(attacker.side, 'morrigan')) {
-      nextOpts.bonusCrit = (nextOpts.bonusCrit || 0) + 0.10;
-      nextOpts.bonusCritDmg = (nextOpts.bonusCritDmg || 0) + 0.15;
+      nextOpts.bonusCrit = (nextOpts.bonusCrit || 0) + 0.07;
+      nextOpts.bonusCritDmg = (nextOpts.bonusCritDmg || 0) + 0.10;
     }
     return origDealDamage(attacker, target, multPct, nextOpts);
   };
@@ -135,7 +135,7 @@ const SkillTextFormat = (() => {
     this.recalculateSupportAuras();
     if (unit && unit.alive && !unit.isImpostor && hasAliveHero(unit.side, 'asclepius')) {
       const missing = unit.maxHp - unit.hp;
-      if (missing > 0) this.healUnit(unit, Math.round(missing * 0.10));
+      if (missing > 0) this.healUnit(unit, Math.round(missing * 0.07));
     }
     return origStartTurn(unit);
   };
@@ -182,11 +182,11 @@ const SkillTextFormat = (() => {
 (() => {
   const EFFECT_DESCRIPTIONS = {
     barrier: 'Menyerap damage masuk sebelum mengurangi HP utama unit.',
-    aura_skadi: 'Aura Support aktif: mengurangi perolehan dan total Barrier musuh sebesar 35%.',
-    aura_asclepius: 'Aura Support aktif: di awal giliran sekutu, memulihkan 10% dari HP yang hilang.',
-    aura_morrigan: 'Aura Support aktif: menambah +10% Crit Rate dan +15% Crit Damage untuk sekutu.',
-    aura_baldur: 'Aura Support aktif: menambah +25% Base Armor untuk seluruh sekutu.',
-    aura_anansi: 'Aura Support aktif: menambah +20% Bonus Max HP untuk seluruh sekutu.'
+    aura_skadi: 'Aura Support aktif: mengurangi perolehan dan total Barrier musuh sebesar 25%.',
+    aura_asclepius: 'Aura Support aktif: di awal giliran sekutu, memulihkan 7% dari HP yang hilang.',
+    aura_morrigan: 'Aura Support aktif: menambah +7% Crit Rate dan +10% Crit Damage untuk sekutu.',
+    aura_baldur: 'Aura Support aktif: menambah +12% Base Armor untuk seluruh sekutu.',
+    aura_anansi: 'Aura Support aktif: menambah +8% Bonus Max HP untuk seluruh sekutu.'
   };
 
   let activeEffectKey = null;
@@ -259,11 +259,11 @@ const SkillTextFormat = (() => {
         desc: EFFECT_DESCRIPTIONS.barrier
       });
     }
-    if (u.hero.id === 'skadi') items.push({ key: 'aura_skadi', kind: 'buff', label: '✨ Aura Skadi (-35% Barrier Musuh)', title: 'Aura Skadi', desc: EFFECT_DESCRIPTIONS.aura_skadi });
-    if (u.hero.id === 'asclepius') items.push({ key: 'aura_asclepius', kind: 'buff', label: '✨ Aura Asclepius (+10% Missing HP)', title: 'Aura Asclepius', desc: EFFECT_DESCRIPTIONS.aura_asclepius });
-    if (u.hero.id === 'morrigan') items.push({ key: 'aura_morrigan', kind: 'buff', label: '✨ Aura Morrigan (+10% Crit / +15% CritDMG)', title: 'Aura Morrigan', desc: EFFECT_DESCRIPTIONS.aura_morrigan });
-    if (u.hero.id === 'baldur') items.push({ key: 'aura_baldur', kind: 'buff', label: '✨ Aura Baldur (+25% Armor)', title: 'Aura Baldur', desc: EFFECT_DESCRIPTIONS.aura_baldur });
-    if (u.hero.id === 'anansi') items.push({ key: 'aura_anansi', kind: 'buff', label: '✨ Aura Anansi (+20% Max HP)', title: 'Aura Anansi', desc: EFFECT_DESCRIPTIONS.aura_anansi });
+    if (u.hero.id === 'skadi') items.push({ key: 'aura_skadi', kind: 'buff', label: '✨ Aura Skadi (-25% Barrier Musuh)', title: 'Aura Skadi', desc: EFFECT_DESCRIPTIONS.aura_skadi });
+    if (u.hero.id === 'asclepius') items.push({ key: 'aura_asclepius', kind: 'buff', label: '✨ Aura Asclepius (+7% Missing HP)', title: 'Aura Asclepius', desc: EFFECT_DESCRIPTIONS.aura_asclepius });
+    if (u.hero.id === 'morrigan') items.push({ key: 'aura_morrigan', kind: 'buff', label: '✨ Aura Morrigan (+7% Crit / +10% CritDMG)', title: 'Aura Morrigan', desc: EFFECT_DESCRIPTIONS.aura_morrigan });
+    if (u.hero.id === 'baldur') items.push({ key: 'aura_baldur', kind: 'buff', label: '✨ Aura Baldur (+12% Armor)', title: 'Aura Baldur', desc: EFFECT_DESCRIPTIONS.aura_baldur });
+    if (u.hero.id === 'anansi') items.push({ key: 'aura_anansi', kind: 'buff', label: '✨ Aura Anansi (+8% Max HP)', title: 'Aura Anansi', desc: EFFECT_DESCRIPTIONS.aura_anansi });
 
     (u.statuses || []).forEach((s, idx) => {
       const def = typeof STATUS_DEFS !== 'undefined' ? STATUS_DEFS[s.key] : null;
@@ -457,23 +457,23 @@ const SkillTextFormat = (() => {
       const SUPPORT_AURA_INFO = {
         anansi: {
           name: 'Aura Anansi',
-          desc: 'Aura Support aktif: menambah +20% Bonus Max HP untuk seluruh sekutu selama Anansi masih hidup.'
+          desc: 'Aura Support aktif: menambah +8% Bonus Max HP untuk seluruh sekutu selama Anansi masih hidup.'
         },
         baldur: {
           name: 'Aura Baldur',
-          desc: 'Aura Support aktif: menambah +25% Base Armor untuk seluruh sekutu selama Baldur masih hidup.'
+          desc: 'Aura Support aktif: menambah +12% Base Armor untuk seluruh sekutu selama Baldur masih hidup.'
         },
         skadi: {
           name: 'Aura Skadi',
-          desc: 'Aura Support aktif: mengurangi perolehan dan total Barrier musuh sebesar 35% selama Skadi masih hidup.'
+          desc: 'Aura Support aktif: mengurangi perolehan dan total Barrier musuh sebesar 25% selama Skadi masih hidup.'
         },
         morrigan: {
           name: 'Aura Morrigan',
-          desc: 'Aura Support aktif: menambah +10% Crit Rate dan +15% Crit Damage untuk seluruh sekutu selama Morrigan masih hidup.'
+          desc: 'Aura Support aktif: menambah +7% Crit Rate dan +10% Crit Damage untuk seluruh sekutu selama Morrigan masih hidup.'
         },
         asclepius: {
           name: 'Aura Asclepius',
-          desc: 'Aura Support aktif: di awal giliran sekutu, memulihkan 10% dari HP yang hilang selama Asclepius masih hidup.'
+          desc: 'Aura Support aktif: di awal giliran sekutu, memulihkan 7% dari HP yang hilang selama Asclepius masih hidup.'
         }
       };
 
@@ -523,7 +523,7 @@ const SkillTextFormat = (() => {
 
   const computeStats = (u) => {
     const baseHp = u._baseMaxHp != null ? u._baseMaxHp : u.maxHp;
-    const hpAura = hasAliveHero(u.side, 'anansi') ? Math.round(baseHp * 0.20) : 0;
+    const hpAura = hasAliveHero(u.side, 'anansi') ? Math.round(baseHp * 0.08) : 0;
     const finalHp = baseHp + hpAura;
 
     const baseAtk = u.baseAtk != null ? u.baseAtk : (u.hero && u.hero.dmg) || 0;
@@ -544,19 +544,19 @@ const SkillTextFormat = (() => {
     let arm = baseArm;
     const armMods = [];
     if (hasAliveHero(u.side, 'baldur')) {
-      const d = Math.round(baseArm * 0.25);
+      const d = Math.round(baseArm * 0.12);
       arm += d;
-      armMods.push({ kind: 'aura', text: `Aura Baldur (+25% Armor / +${d})` });
+      armMods.push({ kind: 'aura', text: `Aura Baldur (+12% Armor / +${d})` });
     }
     if (hasStatus(u, 'defense_up')) {
       const d = Math.round(arm * 0.50);
       arm += d;
-      armMods.push({ kind: 'buff', text: `Defense Up (+50% / +${d})` });
+      armMods.push({ kind: 'buff', text: `Defense Up (+100% / +${d})` });
     }
     if (hasStatus(u, 'defense_down')) {
       const d = Math.round(arm * 0.40);
       arm -= d;
-      armMods.push({ kind: 'debuff', text: `Defense Down (-40% / -${d})` });
+      armMods.push({ kind: 'debuff', text: `Defense Down (-50% / -${d})` });
     }
 
     const baseSpd = u.baseSpeed != null ? u.baseSpeed : (u.hero && u.hero.speed) || 100;
@@ -580,7 +580,7 @@ const SkillTextFormat = (() => {
     const critRate = Math.min(100, baseCrit + prd + auraCrit + prec);
 
     const baseCritDmg = 150;
-    const auraCritDmg = hasAliveHero(u.side, 'morrigan') ? 15 : 0;
+    const auraCritDmg = hasAliveHero(u.side, 'morrigan') ? 10 : 0;
     const critDmg = baseCritDmg + auraCritDmg;
 
     const foc = u.baseFocus != null ? u.baseFocus : (u.hero && u.hero.focus) || 0;

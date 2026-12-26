@@ -10,6 +10,7 @@
     return `<svg class="h5 ${cls}" viewBox="${(xs[col] + dx - s / 2) * K} ${y * K} ${s * K} ${s * K}" style="aspect-ratio:1;overflow:hidden"><image href="assets/rosters/${sheet}.jpeg" width="2688" height="1512"/></svg>`; };
   const BODY = { tanker: [[[94, 251, 407, 563], 60, 109, 100], [[94, 251, 407, 563], 219, 108, 100]], striker: [[[66, 170, 274, 379, 483, 587], 59, 118, 76], [[117, 222, 326, 431, 536], 218, 117, 76]],
     controller: [[[77, 203, 329, 454, 580], 56, 122, 108], [[77, 203, 329, 454, 580], 210, 126, 108]], support: [[[74, 201, 329, 456, 583], 86, 224, 114]] };
+  window.HEAD = head;
   const hero = id => HERO_DATABASE.find(h => h.id === id);
   const KEY = 'mb-roster';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };

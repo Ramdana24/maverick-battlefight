@@ -280,7 +280,7 @@ const UI = {
   confirmExitGame() {
     SoundEngine.sfxSelect();
     this.showModal(
-      'Keluar dari Maverick Battlefight v4.0?',
+      'Keluar dari Maverick Battlefight?',
       'Terima kasih telah bermain game karya Ramdana Damarjati. Apakah Anda yakin ingin menutup permainan?',
       [
         { text: 'Batal', cls: 'btn-secondary', action: () => this.closeModal() },
@@ -840,7 +840,7 @@ const Battle = {
     const validInit = this.getValidTargets(unit);
     this.lockedTargetUid = validInit.length > 0 ? validInit[0].uid : null;
     this.renderBoard();
-    if (unit.side === 'player' || unit.isImpostor) { this.isBusy = false; this.renderSkillBar(unit); }
+    if (unit.side === 'player' || unit.isImpostor || (Game.difficulty === 'versus')) { this.isBusy = false; this.renderSkillBar(unit); }
     else {
       this.isBusy = true;
       document.getElementById('skill-buttons-container').innerHTML = '';
@@ -892,7 +892,7 @@ const Battle = {
       return;
     }
 
-    if (!this.isBusy && this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor)) {
+    if (!this.isBusy && this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor || (Game.difficulty === 'versus'))) {
       const valid = this.getValidTargets(this.activeUnit);
       if (valid.some(v => v.uid === clicked.uid)) {
         SoundEngine.sfxSelect();
@@ -913,7 +913,7 @@ const Battle = {
 
   async triggerSkillButton(key) {
     if (this.isBusy || !this.activeUnit) return;
-    if (this.activeUnit.side !== 'player' && !this.activeUnit.isImpostor) return;
+    if (this.activeUnit.side !== 'player' && !this.activeUnit.isImpostor && !(Game.difficulty === 'versus')) return;
 
     const valid = this.getValidTargets(this.activeUnit);
     if (valid.length === 0) return;
@@ -1152,7 +1152,7 @@ const Battle = {
       const anchor = document.getElementById(`${u.side}-slot-${u.slot}`);
       if (!anchor) return;
       const isTurn = this.activeUnit && this.activeUnit.uid === u.uid;
-      const validTargets = (this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor) && !this.isBusy)
+      const validTargets = (this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor || (Game.difficulty === 'versus')) && !this.isBusy)
         ? this.getValidTargets(this.activeUnit) : [];
       const isTargetable = validTargets.some(v => v.uid === u.uid);
       const isLocked = isTargetable && this.lockedTargetUid === u.uid;
@@ -1208,11 +1208,11 @@ const Battle = {
   },
 
   renderSkillBar(u, isInspectMode = false) {
-    const isEnemyInfo = u.side === 'enemy' && !u.isImpostor;
-    const canActNow = !isInspectMode && !this.isBusy && this.activeUnit && this.activeUnit.uid === u.uid && (u.side === 'player' || u.isImpostor);
+    const isEnemyInfo = u.side === 'enemy' && !u.isImpostor && !(Game.difficulty === 'versus');
+    const canActNow = !isInspectMode && !this.isBusy && this.activeUnit && this.activeUnit.uid === u.uid && (u.side === 'player' || u.isImpostor || (Game.difficulty === 'versus'));
 
     if (isInspectMode) {
-      const returnBtn = (this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor) && !this.isBusy)
+      const returnBtn = (this.activeUnit && (this.activeUnit.side === 'player' || this.activeUnit.isImpostor || (Game.difficulty === 'versus')) && !this.isBusy)
         ? ` <button class="btn-small" style="margin-left:8px;" onclick="Battle.inspectedUid=null;Battle.renderSkillBar(Battle.activeUnit, false)">↩ Kembali ke ${this.activeUnit.hero.name}</button>`
         : '';
       document.getElementById('active-unit-banner').innerHTML = `🔍 Inspeksi: <b>${u.hero.name}</b> (${u.hero.role}) — Sentuh/Arahkan ke Skill untuk Membaca${returnBtn}`;

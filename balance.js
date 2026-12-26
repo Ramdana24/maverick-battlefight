@@ -37,7 +37,7 @@ window.TAGS = {
   Battle.triggerOnSpawnPassives = function (...a) {
     ['player', 'enemy'].forEach(side => Object.entries(TAGS).forEach(([role, [, apply]]) => {
       const pair = this.units.filter(u => u.side === side && !u.isImpostor && u.hero.role === role);
-      if (pair.length > 1) pair.forEach(apply);
+      if (pair.length > 1) pair.slice(0, 2).forEach(apply); // batas kelas Bebas: hanya 2 hero
     }));
     return spawn.apply(this, a);
   };
@@ -52,8 +52,8 @@ window.TAGS = {
   STATUS_DEFS.defense_up.desc = 'Armor +100% dan Resistance +50%.';
   STATUS_DEFS.defense_down.desc = 'Armor -50% dan Resistance -33%.';
   STATUS_DEFS.precision.desc = 'Serangan tidak dapat dielak (Evade/Blind), Focus +60% saat memasang debuff, dan lebih mudah menembus Deflect.';
-  const AURA = { anansi: 'Max HP seluruh tim +20%', baldur: 'Armor seluruh tim +25% dari Armor dasar', skadi: 'Barrier musuh berkurang 35%',
-    morrigan: 'Crit seluruh tim +10% dan Crit Damage +15%', asclepius: 'tiap awal giliran, sekutu memulihkan 10% HP yang hilang' };
+  const AURA = { anansi: 'Max HP seluruh tim +8%', baldur: 'Armor seluruh tim +12% dari Armor dasar', skadi: 'Barrier musuh berkurang 25%',
+    morrigan: 'Crit seluruh tim +7% dan Crit Damage +10%', asclepius: 'tiap awal giliran, sekutu memulihkan 7% HP yang hilang' };
   Object.entries(AURA).forEach(([id, t]) => get(id).skills.passive.desc += ` Aura (selama hidup): ${t}.`);
 
   const wrap = (n, f) => { const o = B[n]; B[n] = function (...a) { return f.call(this, o.bind(this), ...a); }; };
