@@ -57,7 +57,7 @@
     });
     B.renderBoard(); return out;
   });
-  /* AI Sulit + catatan performa + serangan Bos memberi Bleed */
+  /* AI Hard + catatan performa + serangan Bos memberi Bleed */
   wrap(B, 'performSkill', (o, a, key, t) => {
     if (on() && run?.node?.hard && a.side === 'enemy' && Math.random() < .5) t = [...B.getValidTargets(a)].sort((p, q) => p.hp - q.hp)[0] || t;
     return o(a, key, t);
@@ -87,7 +87,7 @@
       else if (run.swap && out === null) h += `<h3>Mau ganti 1 hero?</h3><div class="adv">${run.team.map((id, i) => btn(`data-out="${i}"`, 'Ganti ' + H(id).name)).join('')}${btn('data-skip', 'Lanjutkan perjalanan')}</div>`;
       else if (run.swap) { const role = H(run.team[out]).role, ok = HERO_DATABASE.filter(x => !run.team.includes(x.id) && (x.role === role || run.team.filter(id => H(id).role === x.role).length < 2));
         h += `<h3>Pengganti ${H(run.team[out]).name}</h3><div class="adv small">${ok.map(x => btn(`data-in="${x.id}"`, `${x.name}<br><small>${x.role}</small>`)).join('')}${btn('data-cancel', 'Batal')}</div>`; }
-      else h += `<div class="adv">${run.paths.map((p, i) => btn(`data-path="${i}"`, `<b>${p.boss ? '👑 BOS: ' + H(p.team[p.who]).name : p.hard ? '🔴 Jalur Sulit (AI Hard)' : '🟢 Jalur Mudah (AI Normal)'}</b><br>${names(p.team)}<br>${p.boss ? BOSSMOD[p.mod][0] : p.hard ? 'Hadiah: modifier kuat, skor 2000' : 'Hadiah: modifier biasa, skor 1000'}`)).join('')}</div>`;
+      else h += `<div class="adv">${run.paths.map((p, i) => btn(`data-path="${i}"`, `<b>${p.boss ? '👑 BOS: ' + H(p.team[p.who]).name : p.hard ? '🔴 Jalur Hard (AI Hard)' : '🟢 Jalur Mudah (AI Normal)'}</b><br>${names(p.team)}<br>${p.boss ? BOSSMOD[p.mod][0] : p.hard ? 'Hadiah: modifier kuat, skor 2000' : 'Hadiah: modifier biasa, skor 1000'}`)).join('')}</div>`;
       h += `<p>Kalah sekali, petualangan berakhir. Progres tersimpan otomatis.</p>${btn('data-quit', 'Hapus progres & mulai baru')}`;
     }
     box.innerHTML = h + board();

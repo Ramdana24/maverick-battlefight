@@ -1,4 +1,4 @@
-/* v4.0: challenge baru, tim Expert, perkiraan damage, titik energi, urutan giliran, statistik hero. */
+/* v4.0: challenge baru, perkiraan damage, titik energi, urutan giliran, statistik hero. */
 (() => {
   const B = Battle, on = id => Game.activeChallenges.has(id);
   const wrap = (o, n, f) => { const old = o[n]; o[n] = function (...a) { return f.call(this, old ? old.bind(this) : () => {}, ...a); }; };
@@ -34,14 +34,6 @@
       if (on('kiamat') && cycle >= 5) u.hp = Math.max(1, u.hp - Math.round(u.maxHp * .1));
     });
     return o(...a);
-  });
-
-  const TEAMS = ['gatotkaca fujin chronos babayaga anansi', 'atlas hades heracles oberon baldur', 'ymir susanoo camazotz jormungandr morrigan',
-    'kumbakarna nyx agni wukong asclepius', 'fafnir artemis tyr moros skadi', 'osiris ares hanxinye raijin loki'];
-  wrap(B, 'generateEnemyTeam', (o, fresh = true) => {
-    if (Game.difficulty !== 'expert' || !fresh) return o(fresh);
-    Game.lastEnemyIds = TEAMS[Math.random() * TEAMS.length | 0].split(' ');
-    return Game.lastEnemyIds.map(id => HERO_DATABASE.find(h => h.id === id));
   });
 
   /* Perkiraan damage hit pertama ke target terpilih (tanpa crit & bonus pasif) */
@@ -95,7 +87,7 @@
     o(tab, btn);
     if (tab !== 'pemula' && tab !== 'roster') return;
     const html = ['Tanker', 'Striker', 'Controller', 'Support'].map(role => `<h3>Statistik ${role}</h3><div class="v4-stats"><table><tr>${['Hero', 'HP', 'DMG', 'Armor', 'Speed', 'Focus', 'Res', 'Crit', 'Special (awal/cost)', 'Ultimate (awal/cost)'].map(x => `<th>${x}</th>`).join('')}</tr>${HERO_DATABASE.filter(h => h.role === role).map(h =>
-      `<tr>${(u => [h.name, u.maxHp, u.baseDmg, u.baseArmor, u.baseSpeed, u.focus, u.res, '10% / 150%', `${u.specEnergy}/${h.specCost}`, `${u.ultEnergy}/${h.ultCost}`])(B.createUnitInstance(h, 'player', 0)).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
+      `<tr>${(u => [h.name, u.maxHp, u.baseDmg, u.baseArmor, u.baseSpeed, u.focus, u.res, `${10 + (h.critBonus || 0) * 100}% / ${150 + (h.critDmgBonus || 0) * 100}%`, `${u.specEnergy}/${h.specCost}`, `${u.ultEnergy}/${h.ultCost}`])(B.createUnitInstance(h, 'player', 0)).map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`).join('');
     document.getElementById('guide-content').insertAdjacentHTML('afterbegin', html);
   });
 })();

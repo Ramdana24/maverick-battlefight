@@ -135,7 +135,7 @@
     return seq(() => {
       ring(t, '#4ade80', .3, 2.4, 700);
       allies.forEach(a => { const p = pos(a); if (!p) return; stream(t, p, '#4ade80', 4, 600);
-        const blocked = Battle.hasStatus(a, 'heal_block') || Battle.hasStatus(a, 'trauma');
+        const blocked = Battle.hasStatus(a, 'heal_block');
         setTimeout(() => { ring(p, blocked ? '#ef4444' : '#4ade80'); word(p, blocked ? 'Heal Blocked!' : `+${share}`, blocked ? '#f87171' : '#86efac', 18); }, dur(750)); });
     }, 1400);
   };

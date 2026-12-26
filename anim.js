@@ -45,34 +45,23 @@
     const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
     const ux = (b.x - a.x) / dist, uy = (b.y - a.y) / dist;
     const move = (d, s = 1) => `translate(${ux * d}px,${uy * d}px) scale(${s})`;
-    let dim;
-
-    // 1. Ultimate: layar menggelap dan karakter membesar
-    if (skillKey === 'ultimate') {
-      dim = document.createElement('div');
-      dim.style.cssText = 'position:absolute;inset:0;background:#000;z-index:4;pointer-events:none;';
-      stage.appendChild(dim);
-      play(dim, [{ opacity: 0 }, { opacity: 0.6 }], 250);
-      home.parentElement.closest('.team-side').style.zIndex = 20;
-      victim.closest('.team-side').style.zIndex = 10;
-      await play(card, [{ transform: move(0), filter: 'none' }, { transform: move(0, 1.3), filter: `drop-shadow(0 0 16px ${color})` }], 420, { easing: 'ease-out' });
-    }
     const teams = [card.closest('.team-side'), victim.closest('.team-side')];
-    teams[0].style.zIndex = 20;
+    if (teams[0]) teams[0].style.zIndex = 20;
 
-    // 2. Ancang-ancang
-    await play(card, [{ transform: move(0) }, { transform: move(-18, 0.96) }], 150, { easing: 'ease-out' });
+    // 1. Ancang-ancang (tanpa lapisan gelap layar penuh pada Ultimate)
+    const ultGlow = skillKey === 'ultimate' ? `drop-shadow(0 0 14px ${color})` : 'none';
+    await play(card, [{ transform: move(0), filter: 'none' }, { transform: move(-18, skillKey === 'ultimate' ? 1.04 : 0.96), filter: ultGlow }], 150, { easing: 'ease-out' });
 
-    // 3. Maju (jarak dekat) atau tembak (jarak jauh)
+    // 2. Maju (jarak dekat) atau tembak (jarak jauh)
     const reach = Math.max(0, dist - 80);
     if (ranged) {
-      play(card, [{ transform: move(-18, 0.96) }, { transform: move(16, 1.06) }], 140);
+      play(card, [{ transform: move(-18, 0.96), filter: ultGlow }, { transform: move(16, 1.06), filter: ultGlow }], 140);
       await projectile(a, b, stage, color, skillKey === 'ultimate' ? 34 : 20);
     } else {
-      await play(card, [{ transform: move(-18, 0.96) }, { transform: move(reach, 1.1) }], 260, { easing: 'cubic-bezier(.6,0,.2,1)' });
+      await play(card, [{ transform: move(-18, 0.96), filter: ultGlow }, { transform: move(reach, 1.1), filter: ultGlow }], 260, { easing: 'cubic-bezier(.6,0,.2,1)' });
     }
 
-    // 4. Kena: damage dan efek muncul tepat di sini
+    // 3. Kena: damage dan efek muncul tepat di sini
     await original.call(this, attacker, skillKey, target);
     play(victim, [
       { transform: 'translate(0,0)', filter: 'brightness(3)' },
@@ -83,17 +72,16 @@
     const power = { basic: 3, special: 6, ultimate: 12 }[skillKey];
     play(stage, [0, 1, -1, 0.6, -0.4, 0].map(k => ({ transform: `translate(${k * power}px,${-k * power / 2}px)` })), 260, { fill: 'none' });
 
-    // 5. Hit stop, lalu kembali ke posisi
-    await new Promise(r => setTimeout(r, dur(skillKey === 'ultimate' ? 220 : 90)));
+    // 4. Hit stop, lalu kembali ke posisi
+    await new Promise(r => setTimeout(r, dur(skillKey === 'ultimate' ? 180 : 90)));
     await play(card, [
       { transform: ranged ? move(16, 1.06) : move(reach, 1.1), filter: 'none' },
       { transform: move(0), filter: 'none' }
     ], 300, { easing: 'cubic-bezier(.2,.7,.3,1)' });
 
-    if (dim) { await play(dim, [{ opacity: 0.6 }, { opacity: 0 }], 180); dim.remove(); }
     card.getAnimations().forEach(x => x.cancel());
     home.style.zIndex = home.style.position = '';
-    teams.forEach(t => t.style.zIndex = '');
+    teams.forEach(t => { if (t) t.style.zIndex = ''; });
   };
 })();
 

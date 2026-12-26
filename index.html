@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maverick Battlefight v4.1 — By Ramdana Damarjati</title>
+  <title>Maverick Battlefight v6.5 — By Ramdana Damarjati</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icon-192.png" />
@@ -24,7 +24,7 @@
   <section id="screen-main" class="screen active">
     <div class="main-bg-glow"></div>
     <div class="main-container">
-      <div class="version-badge">VERSION 4.1 • 5V5 TACTICAL TURN-BASED</div>
+      <div class="version-badge">VERSION 6.5 • 5V5 TACTICAL TURN-BASED</div>
       <h1 class="game-title">MAVERICK<br><span>BATTLEFIGHT</span></h1>
       <p class="creator-credit">Created & Designed by <strong>Ramdana Damarjati</strong></p>
 
@@ -65,14 +65,14 @@
 
       <div class="diff-card hard" onclick="Game.selectDifficulty('hard')">
         <div class="diff-icon">⚔️</div>
-        <h3>SULIT</h3>
+        <h3>HARD</h3>
         <p class="diff-sub">Taktik Terkoordinasi</p>
         <ul>
           <li>Tim musuh memiliki sinergi Tanker, Support, dan Striker.</li>
           <li>AI sering mengincar hero dengan HP terendah.</li>
           <li>Membutuhkan penempatan formasi 3-2 yang cermat.</li>
         </ul>
-        <button class="btn-primary">Pilih Sulit</button>
+        <button class="btn-primary">Pilih Hard</button>
       </div>
 
       <div class="diff-card expert" onclick="Game.selectDifficulty('expert')">
@@ -270,14 +270,11 @@
     </div>
   </section>
 
-    <script src="audio.js"></script>
+  <script src="audio.js"></script>
   <script src="heroes.js"></script>
   <script src="engine.js"></script>
-  <script src="skills-tanker.js"></script>
-  <script src="skills-striker.js"></script>
-  <script src="skills-controller.js"></script>
-  <script src="skills-support.js"></script>
-  <script src="skills-rules.js"></script>
+<script src="vfx_fix.js"></script>
+  <script src="skills-all.js"></script>
   <script src="anim.js"></script>
   <script src="patch_v15.js"></script>
   <script src="balance.js"></script>
@@ -294,9 +291,6 @@
   <script src="ui5.js"></script>
   <script src="challenge.js"></script>
   <script src="adv.js"></script>
-  <script src="v54.js"></script>
-  <script src="v60.js"></script>
-  <script src="v62.js"></script>
+  <script src="v65_merged.js"></script>
 </body>
 </html>
-

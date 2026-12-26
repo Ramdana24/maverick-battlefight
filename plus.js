@@ -114,16 +114,6 @@
   /* Cut-in ultimate */
   wrap('performSkill', async (o, attacker, key, target) => {
     actor = attacker;
-    if (key === 'ultimate' && !skip) {
-      const h = attacker.hero, color = { Tanker: '#1d4ed8', Striker: '#b91c1c', Controller: '#6d28d9', Support: '#15803d' }[h.role];
-      const c = document.body.appendChild(document.createElement('div'));
-      c.className = 'px-cut'; c.style.background = `linear-gradient(105deg,#020617 15%,${color} 50%,#020617 85%)`;
-      c.innerHTML = `${HeroArt.render(h)}<div style="font-size:clamp(22px,5vw,44px);font-weight:900">${h.skills.ultimate.name}</div><b>${h.name}</b>`;
-      sfx('revive');
-      c.animate([{ transform: 'translateX(100%)' }, { transform: 'none', offset: .18 }, { transform: 'none', offset: .85 }, { transform: 'translateX(-100%)' }], { duration: 1600, fill: 'both' });
-      c.firstElementChild.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.12)' }], { duration: 1600, fill: 'both' });
-      await new Promise(r => rawTimeout(r, 1600)); c.remove();
-    }
     await o(attacker, key, target);
   });
 

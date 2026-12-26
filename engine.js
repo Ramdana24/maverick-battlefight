@@ -226,7 +226,7 @@ const Game = {
   selectDifficulty(diff) {
     SoundEngine.sfxSelect();
     this.difficulty = diff;
-    const labelMap = { medium: 'MEDIUM', hard: 'SULIT', expert: 'EXPERT' };
+    const labelMap = { medium: 'MEDIUM', hard: 'HARD', expert: 'EXPERT' };
     document.getElementById('draft-mode-info').textContent =
       `Kesulitan: ${labelMap[diff]} • Maksimal 2 Hero per Role`;
     UI.showScreen('screen-draft');
@@ -620,8 +620,8 @@ const Battle = {
 
   getEffectiveSpeed(u) {
     let spd = u.baseSpeed;
-    if (this.hasStatus(u, 'speed_up')) spd *= 1.30;
-    if (this.hasStatus(u, 'slow')) spd *= 0.70;
+    if (this.hasStatus(u, 'speed_up')) spd *= 1.25;
+    if (this.hasStatus(u, 'slow')) spd *= 0.75;
     return Math.max(20, Math.round(spd));
   },
 
@@ -660,7 +660,7 @@ const Battle = {
 
   healUnit(u, amount, bypass = false) {
     if (!u.alive || amount <= 0) return;
-    if (!bypass && (this.hasStatus(u, 'heal_block') || this.hasStatus(u, 'trauma'))) { this.floatText(u, 'Heal Blocked!', '#ef4444'); return; }
+    if (!bypass && (this.hasStatus(u, 'heal_block'))) { this.floatText(u, 'Heal Blocked!', '#ef4444'); return; }
     const actual = Math.min(u.maxHp - u.hp, Math.round(amount));
     if (actual > 0) { u.hp += actual; if (window.playHealAnim) window.playHealAnim(u); this.floatText(u, `+${actual}`, '#4ade80'); }
   },
@@ -716,6 +716,7 @@ const Battle = {
     if (!target || !target.alive) return 0;
     const hasPrec = this.hasStatus(attacker, 'precision');
     if (!hasPrec && this.hasStatus(attacker, 'blind')) {
+      attacker.statuses.forEach(s => { if (s.key === 'blind') s.duration = 0; });
       attacker.statuses = attacker.statuses.filter(s => s.key !== 'blind');
       this.floatText(target, 'MISS!', '#94a3b8', 'callout-miss');
       return 0;
@@ -945,7 +946,7 @@ const Battle = {
       const share = Math.max(1, Math.round(stolen * 0.25));
       if (window.playHpDistributeAnim) await window.playHpDistributeAnim(stealer, allies, share);
       allies.forEach(a => {
-        if (this.hasStatus(a, 'heal_block') || this.hasStatus(a, 'trauma')) return;
+        if (this.hasStatus(a, 'heal_block')) return;
         a.hp = Math.min(a.maxHp, a.hp + share);
       });
     }
@@ -1071,7 +1072,7 @@ const Battle = {
     debuffMap.forEach(item => {
       if (item.patterns.some(p => dLow.includes(p))) {
         let dur = 1;
-        const namedDurMatch = dLow.match(new RegExp(item.patterns[0] + '[^\d]*\\(?(\\d+)\\)?'));
+        const namedDurMatch = dLow.match(new RegExp(item.patterns[0] + '[^\\d]*\\(?(\\d+)\\)?'));
         if (namedDurMatch) {
           dur = parseInt(namedDurMatch[1], 10);
         } else {
@@ -1491,7 +1492,6 @@ window.addEventListener('DOMContentLoaded', () => Game.init());
     el.remove();
   };
 
-
   window.playYellowLaserToTargetAnim = async function (sourceUnit, targetUnit) {
     const stage = document.getElementById('battle-stage');
     const layer = document.getElementById('floating-texts-layer');
@@ -1547,7 +1547,6 @@ window.addEventListener('DOMContentLoaded', () => Game.init());
     await sleepMs(750);
     svg.remove();
   };
-
 
   window.playBarrierAnim = function (targetUnit) {
     const stage = document.getElementById('battle-stage');
@@ -1680,7 +1679,6 @@ window.addEventListener('DOMContentLoaded', () => Game.init());
     return origPerformSkill(attacker, skillKey, target);
   };
 })();
-
 
 (function injectStatusIconsFixCss() {
   const old = document.getElementById('status-icons-fix-style');

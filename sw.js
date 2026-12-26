@@ -1,5 +1,5 @@
 /* Ambil dari internet dulu (supaya update langsung masuk), pakai simpanan kalau offline. */
-const CACHE = 'maverick-v62';
+const CACHE = 'maverick-v65-vfx';
 const scripts = async () => [...(await (await fetch('index.html', { cache: 'reload' })).text()).matchAll(/(?:src|href)="([^"#]+\.(?:js|css|png|webmanifest))"/g)].map(m => m[1]);
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
   const c = await caches.open(CACHE);

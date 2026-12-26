@@ -32,7 +32,7 @@
       `<div class="c5 ${Draft.slots.some(s => s?.id === h.id) ? 'in' : ''}" data-h="${h.id}">${head(h)}<span>${h.name}</span></div>`).join('');
     const slot = i => { const h = Draft.slots[i]; return `<div class="s5 ${picked === i ? 'sel' : ''}" data-s="${i}">${h ? `${head(h)}<span>${h.name}</span><button data-x="${i}">✕</button>` : `<i>${i < 3 ? 'Depan' : 'Belakang'}</i>`}</div>`; };
     $('#d5r').innerHTML = `<b>TEAM ROSTER</b><div class="row5">${[0, 1, 2].map(slot).join('')}</div><div class="row5 back">${[3, 4].map(slot).join('')}</div>
-      <div style="font-size:11px;font-weight:800;color:#4ade80">${Object.entries(window.TAGS || {}).filter(([r]) => counts[r] > 1).map(([r, [t]]) => `🔗 2 ${r}: ${t}`).join(' • ') || '<span style="color:#94a3b8">Tag Tim: pilih 2 hero satu role untuk bonus</span>'}</div><small>Ketuk dua slot untuk bertukar posisi.</small><div class="save5">${[0, 1, 2].map(n => `<div><span>Tim ${n + 1}: ${saved[n] ? saved[n].filter(Boolean).map(id => hero(id)?.name).join(', ') : 'kosong'}</span>
+      <div style="font-size:11px;font-weight:800;color:#4ade80">${Object.entries(window.TAGS || {}).filter(([r]) => counts[r] > 1).map(([r, [t]]) => `🔗 2 ${r}: ${t}`).join(' • ') || '<span style="color:#94a3b8">Tag Tim: pilih 2 hero satu role untuk bonus</span>'}</div><small>Geser atau ketuk dua slot untuk bertukar posisi.</small><div class="save5">${[0, 1, 2].map(n => `<div><span>Tim ${n + 1}: ${saved[n] ? saved[n].filter(Boolean).map(id => hero(id)?.name).join(', ') : 'kosong'}</span>
       <button data-save="${n}">Simpan</button><button data-load="${n}" ${saved[n] ? '' : 'disabled'}>Muat</button></div>`).join('')}</div>`;
   }
   /* Gambar satu hero saja: svg dalam memotong lembar roster */
@@ -48,7 +48,7 @@
   }
   function info(h) {
     const u = Battle.createUnitInstance(h, 'player', 0); // sama persis dengan yang dipakai di arena
-    const stats = [['HP', u.maxHp], ['Damage', u.baseDmg], ['Armor', u.baseArmor], ['Speed', u.baseSpeed], ['Focus', u.focus], ['Resistance', u.res], ['Crit Rate', `${10 + (h.critBonus || 0) * 100}%`], ['Crit Damage', '150%'], ['Special (awal/biaya)', `${u.specEnergy}/${h.specCost}`], ['Ultimate (awal/biaya)', `${u.ultEnergy}/${h.ultCost}`]];
+    const stats = [['HP', u.maxHp], ['Damage', u.baseDmg], ['Armor', u.baseArmor], ['Speed', u.baseSpeed], ['Focus', u.focus], ['Resistance', u.res], ['Crit Rate', `${10 + (h.critBonus || 0) * 100}%`], ['Crit Damage', `${150 + (h.critDmgBonus || 0) * 100}%`], ['Special (awal/biaya)', `${u.specEnergy}/${h.specCost}`], ['Ultimate (awal/biaya)', `${u.ultEnergy}/${h.ultCost}`]];
     const found = new Set();
     const skills = [['passive', 'Pasif'], ['basic', 'Basic'], ['special', 'Special'], ['ultimate', 'Ultimate']].map(([k, l]) => `<p><b class="t">${l}: ${h.skills[k].name}</b><br>${paint(h.skills[k].desc, found)}</p>`).join('');
     const effects = [...found].sort((a, b) => (a === 'barrier' ? 'm' : color(a)).localeCompare(b === 'barrier' ? 'm' : color(b))).map(k => k === 'barrier'
@@ -85,7 +85,7 @@
     draw();
   });
   const render = Draft.render;
-  Draft.render = function (...a) { const out = render.apply(this, a); draw(); return out; };
+  Draft.render = function (...a) { picked = -1; const out = render.apply(this, a); draw(); return out; };
 
   /* ---------- Ikon kepala di arena & antrean speed ---------- */
   const board = Battle.renderBoard;
@@ -222,11 +222,17 @@
     @media (max-height:600px){#screen-battle #p5{height:58px;font-size:10px;grid-template-columns:128px minmax(0,1fr)}.id5 b{font-size:11px}#screen-battle .fx5{max-height:56px}#screen-battle .fx5 span{font-size:10px}
       #screen-battle .unit-card .hero-sprite-25d{width:38px!important;height:38px!important}}
   </style>`);
-  /* v4.5: angka di penjelasan status diukur dari engine */
+  /* v4.5: angka di penjelasan status diukur dari engine (termasuk Resistance untuk Defense Up/Down) */
   [['getEffectiveDamage', 'offense_up', 'Damage'], ['getEffectiveDamage', 'offense_down', 'Damage'], ['getEffectiveArmor', 'defense_up', 'Armor'], ['getEffectiveArmor', 'defense_down', 'Armor'], ['getEffectiveSpeed', 'speed_up', 'Speed'], ['getEffectiveSpeed', 'slow', 'Speed']].forEach(([fn, key, label]) => {
-    const u = st => ({ side: '-', hero: { id: '' }, baseDmg: 1000, baseArmor: 1000, baseSpeed: 1000, maxHp: 1, hp: 1, statuses: st });
+    const u = st => ({ side: '-', hero: { id: '' }, baseDmg: 1000, baseArmor: 1000, baseSpeed: 1000, res: 1000, maxHp: 1, hp: 1, statuses: st });
     const d = Math.round((Battle[fn](u([{ key, duration: 1 }])) / Battle[fn](u([])) - 1) * 100);
-    STATUS_DEFS[key].desc = `${label} ${d > 0 ? '+' : ''}${d}%${key === 'offense_up' ? ' dan Focus +50%' : ''}.`;
+    let extra = '';
+    if (key === 'offense_up') extra = ' dan Focus +50%';
+    if (key === 'defense_up' || key === 'defense_down') {
+      const r = Math.round((Battle.getEffectiveResist(u([{ key, duration: 1 }])) / Battle.getEffectiveResist(u([])) - 1) * 100);
+      extra = ` dan Resistance ${r > 0 ? '+' : ''}${r}%`;
+    }
+    STATUS_DEFS[key].desc = `${label} ${d > 0 ? '+' : ''}${d}%${extra}.`;
   });
   /* v5.0: Tag Tim di Panduan */
   const guide = UI.switchGuideTab;

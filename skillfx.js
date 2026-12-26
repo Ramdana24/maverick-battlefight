@@ -65,7 +65,6 @@
       const n = { basic: 1, special: 2, ultimate: 3 }[key], color = cfg[0], [shape, icon] = cfg[n].split(' ');
       const k = { 1: 1, 2: 1.3, 3: 1.7 }[n];
       if (n > 1) el(`font:900 ${n > 2 ? 30 : 20}px system-ui;color:${color};text-shadow:0 2px 6px #000`, [{ transform: at(innerWidth / 2, 110, .6), opacity: 0 }, { transform: at(innerWidth / 2, 110), opacity: 1, offset: .2 }, { transform: at(innerWidth / 2, 110), opacity: 1, offset: .8 }, { transform: at(innerWidth / 2, 100), opacity: 0 }], 1100, sk.name);
-      if (n > 2) el('width:100vw;height:100vh;background:#000', [{ opacity: 0 }, { opacity: .55, offset: .25 }, { opacity: .55, offset: .75 }, { opacity: 0 }], 1100);
       ring(a, color, 0, 1.4); await sleep(n > 2 ? 450 : 180);
       const all = /semua musuh|seluruh musuh/i.test(sk.desc || '') ? this.getEnemies(attacker) : [target];
       const wait = all.map(u => SHAPE[shape](a, pos(u), color, icon, k));
